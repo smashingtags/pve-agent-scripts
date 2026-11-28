@@ -152,32 +152,40 @@ variables() {
   [[ -n "${PVE_CTID:-}" ]]      && var_ctid="$PVE_CTID"
 }
 
-# --- Core Functions (sourced from upstream, kept intact) ----------------------
+# --- Core Functions (community-scripts/core engine) ---------------------------
+# Upstream moved its engine out of ProxmoxVE/misc into community-scripts/core.
+# Prefer a local checkout (COMMUNITY_SCRIPTS_CORE_DIR, or ../core next to this
+# repo, the same place upstream's ct scripts look); otherwise fetch by URL.
 
-# Source the real core/error functions from local repo
 _AGENT_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-if [[ -f "${_AGENT_SCRIPT_DIR}/api.func" ]]; then
-  source "${_AGENT_SCRIPT_DIR}/api.func"
+if [[ -z "${COMMUNITY_SCRIPTS_CORE_DIR:-}" && -f "${_AGENT_SCRIPT_DIR}/../../core/core/core.func" ]]; then
+  COMMUNITY_SCRIPTS_CORE_DIR="$(cd "${_AGENT_SCRIPT_DIR}/../../core" && pwd)"
 fi
+[[ -n "${COMMUNITY_SCRIPTS_CORE_DIR:-}" && ! -f "${COMMUNITY_SCRIPTS_CORE_DIR}/core/core.func" ]] && unset COMMUNITY_SCRIPTS_CORE_DIR
+COMMUNITY_SCRIPTS_CORE_URL="${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}"
+export COMMUNITY_SCRIPTS_CORE_URL
+[[ -n "${COMMUNITY_SCRIPTS_CORE_DIR:-}" ]] && export COMMUNITY_SCRIPTS_CORE_DIR
 
-if [[ -f "${_AGENT_SCRIPT_DIR}/core.func" ]]; then
-  source "${_AGENT_SCRIPT_DIR}/core.func"
-  if [[ -f "${_AGENT_SCRIPT_DIR}/error_handler.func" ]]; then
-    source "${_AGENT_SCRIPT_DIR}/error_handler.func"
+# Engine file for a path like core/core.func: local checkout first, else stdout from the URL.
+_agent_engine_text() {
+  local rel="$1"
+  if [[ -n "${COMMUNITY_SCRIPTS_CORE_DIR:-}" && -s "${COMMUNITY_SCRIPTS_CORE_DIR}/${rel}" ]]; then
+    cat "${COMMUNITY_SCRIPTS_CORE_DIR}/${rel}"
+  else
+    curl -fsSL --retry 3 "${COMMUNITY_SCRIPTS_CORE_URL}/${rel}"
   fi
-  if declare -f load_functions >/dev/null 2>&1; then
-    load_functions
+}
+
+for _agent_rel in api/api.func core/core.func core/error_handler.func; do
+  _agent_src="$(_agent_engine_text "$_agent_rel" 2>/dev/null)" || _agent_src=""
+  if [[ -n "$_agent_src" ]]; then
+    source /dev/stdin <<<"$_agent_src" 2>/dev/null || true
   fi
-else
-  # Fallback: source from upstream if local files not available
-  if command -v curl >/dev/null 2>&1; then
-    source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/core.func) 2>/dev/null || true
-    source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/error_handler.func) 2>/dev/null || true
-    if declare -f load_functions >/dev/null 2>&1; then
-      load_functions
-    fi
-  fi
+done
+unset _agent_rel _agent_src
+if declare -f load_functions >/dev/null 2>&1; then
+  load_functions
 fi
 
 catch_errors() {
@@ -527,15 +535,10 @@ DRYEOF
   # Download install functions
   TEMP_DIR=$(mktemp -d)
   pushd "$TEMP_DIR" >/dev/null
-  local _func_url
-  if [[ "$var_os" == "alpine" ]]; then
-    _func_url="https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/alpine-install.func"
-  else
-    _func_url="https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/install.func"
-  fi
-  export FUNCTIONS_FILE_PATH="$(curl -fsSL "$_func_url")"
+  # One install.func for every OS; it detects Alpine itself (community-scripts/core, lxc/install.func).
+  export FUNCTIONS_FILE_PATH="$(_agent_engine_text "lxc/install.func")"
   if [[ -z "$FUNCTIONS_FILE_PATH" || ${#FUNCTIONS_FILE_PATH} -lt 100 ]]; then
-    msg_error "Failed to download install functions from: $_func_url"
+    msg_error "Failed to load lxc/install.func from the core engine (${COMMUNITY_SCRIPTS_CORE_DIR:-$COMMUNITY_SCRIPTS_CORE_URL})"
     exit 1
   fi
 
@@ -688,8 +691,3 @@ install_ssh_keys_into_ct() {
   fi
   return 0
 }
-
-# --- Source tools.func if available -------------------------------------------
-if [[ -f "${_AGENT_SCRIPT_DIR}/tools.func" ]]; then
-  source "${_AGENT_SCRIPT_DIR}/tools.func"
-fi
