@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "generated_by": "tools/convert.py",
-  "app_count": 561,
+  "app_count": 724,
   "apps": [
     {
       "file": "2fauth.sh",
@@ -21,6 +21,66 @@
       "author": "jkrgr0",
       "has_update_script": true,
       "install_script": "install/2fauth-install.sh"
+    },
+    {
+      "file": "8mblocal.sh",
+      "app": "8mbLocal",
+      "tags": [
+        "media",
+        "video",
+        "compression"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/JMS1717/8mb.local",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/8mblocal-install.sh"
+    },
+    {
+      "file": "9router.sh",
+      "app": "9Router",
+      "tags": [
+        "ai",
+        "llm",
+        "gateway"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/decolua/9router",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/9router-install.sh"
+    },
+    {
+      "file": "activepieces.sh",
+      "app": "Activepieces",
+      "tags": [
+        "automation",
+        "workflow",
+        "ai"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/activepieces/activepieces",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/activepieces-install.sh"
     },
     {
       "file": "actualbudget.sh",
@@ -115,42 +175,81 @@
       "install_script": "install/agentdvr-install.sh"
     },
     {
-      "file": "alpine-adguard.sh",
-      "app": "Alpine-AdGuard",
+      "file": "aiostreams.sh",
+      "app": "AIOStreams",
       "tags": [
-        "alpine",
-        "adblock"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://adguardhome.com/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-adguard-install.sh"
-    },
-    {
-      "file": "alpine-bitmagnet.sh",
-      "app": "Alpine-bitmagnet",
-      "tags": [
-        "alpine",
-        "torrent"
+        "media",
+        "streaming",
+        "stremio"
       ],
       "cpu": 2,
       "ram": 2048,
-      "disk": 3,
-      "os": "alpine",
-      "version": "3.24",
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://github.com/bitmagnet-io/bitmagnet",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
+      "source_url": "https://github.com/Viren070/AIOStreams",
+      "author": "MrNRod",
       "has_update_script": true,
-      "install_script": "install/alpine-bitmagnet-install.sh"
+      "install_script": "install/aiostreams-install.sh"
+    },
+    {
+      "file": "airconnect.sh",
+      "app": "AirConnect",
+      "tags": [
+        "airplay",
+        "audio",
+        "streaming"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/philippe44/AirConnect",
+      "author": "Chris Moriarty (cwmoriarty)",
+      "has_update_script": true,
+      "install_script": "install/airconnect-install.sh"
+    },
+    {
+      "file": "airtrail.sh",
+      "app": "AirTrail",
+      "tags": [
+        "flights",
+        "tracking"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/johanohly/AirTrail",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/airtrail-install.sh"
+    },
+    {
+      "file": "almalinux.sh",
+      "app": "AlmaLinux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "almalinux",
+      "version": "10",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://almalinux.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/almalinux-install.sh"
     },
     {
       "file": "alpine-borgbackup-server.sh",
@@ -172,24 +271,6 @@
       "install_script": "install/alpine-borgbackup-server-install.sh"
     },
     {
-      "file": "alpine-caddy.sh",
-      "app": "Alpine-Caddy",
-      "tags": [
-        "webserver"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 3,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://caddyserver.com/",
-      "author": "cobalt (cobaltgit)",
-      "has_update_script": true,
-      "install_script": "install/alpine-caddy-install.sh"
-    },
-    {
       "file": "alpine-cinny.sh",
       "app": "Alpine-Cinny",
       "tags": [
@@ -207,140 +288,6 @@
       "author": "Tobias Salzmann (Eun)",
       "has_update_script": true,
       "install_script": "install/alpine-cinny-install.sh"
-    },
-    {
-      "file": "alpine-docker.sh",
-      "app": "Alpine-Docker",
-      "tags": [
-        "docker",
-        "alpine"
-      ],
-      "cpu": 1,
-      "ram": 1024,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://www.docker.com/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/alpine-docker-install.sh"
-    },
-    {
-      "file": "alpine-forgejo.sh",
-      "app": "Alpine-Forgejo",
-      "tags": [
-        "alpine",
-        "git"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://forgejo.org/",
-      "author": "Johann3s-H (An!ma)",
-      "has_update_script": true,
-      "install_script": "install/alpine-forgejo-install.sh"
-    },
-    {
-      "file": "alpine-garage.sh",
-      "app": "Alpine-Garage",
-      "tags": [
-        "alpine",
-        "object-storage"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 5,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://garagehq.deuxfleurs.fr/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-garage-install.sh"
-    },
-    {
-      "file": "alpine-gatus.sh",
-      "app": "Alpine-gatus",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 3,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/TwiN/gatus",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
-      "has_update_script": true,
-      "install_script": "install/alpine-gatus-install.sh"
-    },
-    {
-      "file": "alpine-gitea.sh",
-      "app": "Alpine-Gitea",
-      "tags": [
-        "alpine",
-        "git"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://gitea.io/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-gitea-install.sh"
-    },
-    {
-      "file": "alpine-grafana.sh",
-      "app": "Alpine-Grafana",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://grafana.com/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/alpine-grafana-install.sh"
-    },
-    {
-      "file": "alpine-ironclaw.sh",
-      "app": "Alpine-IronClaw",
-      "tags": [
-        "ai",
-        "agent",
-        "alpine"
-      ],
-      "cpu": 1,
-      "ram": 1024,
-      "disk": 8,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/nearai/ironclaw",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-ironclaw-install.sh"
     },
     {
       "file": "alpine-it-tools.sh",
@@ -381,44 +328,6 @@
       "install_script": null
     },
     {
-      "file": "alpine-loki.sh",
-      "app": "Alpine-Loki",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/grafana/loki",
-      "author": "hoholms",
-      "has_update_script": true,
-      "install_script": "install/alpine-loki-install.sh"
-    },
-    {
-      "file": "alpine-mariadb.sh",
-      "app": "Alpine-MariaDB",
-      "tags": [
-        "alpine",
-        "database"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://mariadb.org/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-mariadb-install.sh"
-    },
-    {
       "file": "alpine-nextcloud.sh",
       "app": "Alpine-Nextcloud",
       "tags": [
@@ -436,119 +345,6 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/alpine-nextcloud-install.sh"
-    },
-    {
-      "file": "alpine-node-red.sh",
-      "app": "Alpine-Node-RED",
-      "tags": [
-        "alpine",
-        "automation"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://nodered.org/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-node-red-install.sh"
-    },
-    {
-      "file": "alpine-ntfy.sh",
-      "app": "Alpine-ntfy",
-      "tags": [
-        "notification"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://ntfy.sh/",
-      "author": "cobalt (cobaltgit)",
-      "has_update_script": true,
-      "install_script": "install/alpine-ntfy-install.sh"
-    },
-    {
-      "file": "alpine-postgresql.sh",
-      "app": "Alpine-PostgreSQL",
-      "tags": [
-        "alpine",
-        "database"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://www.postgresql.org/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-postgresql-install.sh"
-    },
-    {
-      "file": "alpine-prometheus.sh",
-      "app": "Alpine-Prometheus",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://prometheus.io/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-prometheus-install.sh"
-    },
-    {
-      "file": "alpine-rclone.sh",
-      "app": "Alpine-rclone",
-      "tags": [
-        "alpine",
-        "backup"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/rclone/rclone",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
-      "has_update_script": true,
-      "install_script": "install/alpine-rclone-install.sh"
-    },
-    {
-      "file": "alpine-redis.sh",
-      "app": "Alpine-Redis",
-      "tags": [
-        "alpine",
-        "database"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://redis.io/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-redis-install.sh"
     },
     {
       "file": "alpine-redlib.sh",
@@ -570,178 +366,6 @@
       "install_script": "install/alpine-redlib-install.sh"
     },
     {
-      "file": "alpine-rustdeskserver.sh",
-      "app": "Alpine-RustDeskServer",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 3,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/rustdesk/rustdesk-server",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
-      "has_update_script": true,
-      "install_script": "install/alpine-rustdeskserver-install.sh"
-    },
-    {
-      "file": "alpine-rustypaste.sh",
-      "app": "Alpine-RustyPaste",
-      "tags": [
-        "alpine",
-        "pastebin",
-        "storage"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 4,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/orhun/rustypaste",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-rustypaste-install.sh"
-    },
-    {
-      "file": "alpine-syncthing.sh",
-      "app": "Alpine-Syncthing",
-      "tags": [
-        "alpine",
-        "networking"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://syncthing.net/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-syncthing-install.sh"
-    },
-    {
-      "file": "alpine-teamspeak-server.sh",
-      "app": "Alpine-TeamSpeak-Server",
-      "tags": [
-        "alpine",
-        "communication"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://teamspeak.com/en/",
-      "author": "tremor021 (Slavi\u0161a Are\u017eina)",
-      "has_update_script": true,
-      "install_script": "install/alpine-teamspeak-server-install.sh"
-    },
-    {
-      "file": "alpine-tinyauth.sh",
-      "app": "Alpine-Tinyauth",
-      "tags": [
-        "alpine",
-        "auth"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/tinyauthapp/tinyauth",
-      "author": "Slavi\u0161a Are\u017eina (tremor021) | Co-Author: Stavros (steveiliop56)",
-      "has_update_script": true,
-      "install_script": "install/alpine-tinyauth-install.sh"
-    },
-    {
-      "file": "alpine-traefik.sh",
-      "app": "Alpine-Traefik",
-      "tags": [
-        "os",
-        "alpine"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://alpinelinux.org/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-traefik-install.sh"
-    },
-    {
-      "file": "alpine-transmission.sh",
-      "app": "Alpine-Transmission",
-      "tags": [
-        "alpine",
-        "torrent"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://transmissionbt.com/",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
-      "has_update_script": true,
-      "install_script": "install/alpine-transmission-install.sh"
-    },
-    {
-      "file": "alpine-valkey.sh",
-      "app": "Alpine-Valkey",
-      "tags": [
-        "alpine",
-        "database"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://valkey.io/",
-      "author": "pshankinclarke (lazarillo)",
-      "has_update_script": true,
-      "install_script": "install/alpine-valkey-install.sh"
-    },
-    {
-      "file": "alpine-vaultwarden.sh",
-      "app": "Alpine-Vaultwarden",
-      "tags": [
-        "alpine",
-        "vault"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/dani-garcia/vaultwarden",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/alpine-vaultwarden-install.sh"
-    },
-    {
       "file": "alpine-wakapi.sh",
       "app": "Alpine-Wakapi",
       "tags": [
@@ -761,46 +385,6 @@
       "install_script": "install/alpine-wakapi-install.sh"
     },
     {
-      "file": "alpine-wireguard.sh",
-      "app": "Alpine-Wireguard",
-      "tags": [
-        "alpine",
-        "vpn"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://www.wireguard.com/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-wireguard-install.sh"
-    },
-    {
-      "file": "alpine-zigbee2mqtt.sh",
-      "app": "Alpine-Zigbee2MQTT",
-      "tags": [
-        "alpine",
-        "zigbee",
-        "mqtt",
-        "smarthome"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": false,
-      "gpu": false,
-      "source_url": "https://www.zigbee2mqtt.io/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/alpine-zigbee2mqtt-install.sh"
-    },
-    {
       "file": "alpine.sh",
       "app": "Alpine",
       "tags": [
@@ -818,6 +402,24 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/alpine-install.sh"
+    },
+    {
+      "file": "amazonlinux.sh",
+      "app": "Amazon Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "amazonlinux",
+      "version": "2023",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://aws.amazon.com/linux/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/amazonlinux-install.sh"
     },
     {
       "file": "ampache.sh",
@@ -856,6 +458,64 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/anchor-install.sh"
+    },
+    {
+      "file": "anki-sync-server.sh",
+      "app": "Anki-Sync-Server",
+      "tags": [
+        "anki",
+        "flashcards",
+        "sync"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://docs.ankiweb.net/sync-server.html",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/anki-sync-server-install.sh"
+    },
+    {
+      "file": "anubis.sh",
+      "app": "Anubis",
+      "tags": [
+        "proxy",
+        "security"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://anubis.techaro.lol/",
+      "author": "Nicolas Pastorello (opastorello)",
+      "has_update_script": true,
+      "install_script": "install/anubis-install.sh"
+    },
+    {
+      "file": "anythingllm.sh",
+      "app": "AnythingLLM",
+      "tags": [
+        "ai",
+        "rag"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/anythingllm-install.sh"
     },
     {
       "file": "anytype-server.sh",
@@ -1045,6 +705,24 @@
       "install_script": "install/archivebox-install.sh"
     },
     {
+      "file": "archlinux.sh",
+      "app": "Arch Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "archlinux",
+      "version": "base",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://archlinux.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/archlinux-install.sh"
+    },
+    {
       "file": "argus.sh",
       "app": "Argus",
       "tags": [
@@ -1117,6 +795,45 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/audiobookshelf-install.sh"
+    },
+    {
+      "file": "audiomuse-ai.sh",
+      "app": "AudioMuse-AI",
+      "tags": [
+        "music",
+        "ai"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/NeptuneHub/AudioMuse-AI",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/audiomuse-ai-install.sh"
+    },
+    {
+      "file": "aurral.sh",
+      "app": "Aurral",
+      "tags": [
+        "music",
+        "lidarr",
+        "discovery"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/lklynet/aurral",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/aurral-install.sh"
     },
     {
       "file": "authelia.sh",
@@ -1396,6 +1113,25 @@
       "install_script": "install/bichon-install.sh"
     },
     {
+      "file": "bifrost.sh",
+      "app": "Bifrost",
+      "tags": [
+        "ai",
+        "proxy"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/maximhq/bifrost",
+      "author": "cheesejaguar",
+      "has_update_script": true,
+      "install_script": "install/bifrost-install.sh"
+    },
+    {
       "file": "birdnet-go.sh",
       "app": "BirdNET-Go",
       "tags": [
@@ -1453,6 +1189,26 @@
       "install_script": "install/bitmagnet-install.sh"
     },
     {
+      "file": "blinko.sh",
+      "app": "Blinko",
+      "tags": [
+        "notes",
+        "ai",
+        "knowledge"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/blinkospace/blinko",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/blinko-install.sh"
+    },
+    {
       "file": "blocky.sh",
       "app": "Blocky",
       "tags": [
@@ -1495,7 +1251,7 @@
         "reading"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 4096,
       "disk": 10,
       "os": "debian",
       "version": "13",
@@ -1523,6 +1279,104 @@
       "author": "MickLesk (Canbiz)",
       "has_update_script": true,
       "install_script": "install/bookstack-install.sh"
+    },
+    {
+      "file": "borg-ui.sh",
+      "app": "Borg-UI",
+      "tags": [
+        "backup"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/karanhudia/borg-ui",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/borg-ui-install.sh"
+    },
+    {
+      "file": "budget-board.sh",
+      "app": "Budget-Board",
+      "tags": [
+        "finance",
+        "budget",
+        "money"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/teelur/budget-board",
+      "author": "Slavi\u0161a Are\u017eina (tremor021)",
+      "has_update_script": true,
+      "install_script": "install/budget-board-install.sh"
+    },
+    {
+      "file": "budibase.sh",
+      "app": "Budibase",
+      "tags": [
+        "low-code",
+        "apps",
+        "automation"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Budibase/budibase",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/budibase-install.sh"
+    },
+    {
+      "file": "bugsink.sh",
+      "app": "Bugsink",
+      "tags": [
+        "monitoring",
+        "error-tracking",
+        "sentry"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/bugsink/bugsink",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/bugsink-install.sh"
+    },
+    {
+      "file": "bulwark.sh",
+      "app": "Bulwark",
+      "tags": [
+        "mail",
+        "webmail",
+        "jmap"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/bulwarkmail/webmail",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/bulwark-install.sh"
     },
     {
       "file": "bunkerweb.sh",
@@ -1561,13 +1415,33 @@
       "install_script": "install/byparr-install.sh"
     },
     {
+      "file": "bytechef.sh",
+      "app": "ByteChef",
+      "tags": [
+        "automation",
+        "workflow",
+        "integration"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/bytechefhq/bytechef",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/bytechef-install.sh"
+    },
+    {
       "file": "bytestash.sh",
       "app": "ByteStash",
       "tags": [
         "code"
       ],
-      "cpu": 1,
-      "ram": 1024,
+      "cpu": 2,
+      "ram": 2048,
       "disk": 4,
       "os": "debian",
       "version": "13",
@@ -1595,6 +1469,25 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/caddy-install.sh"
+    },
+    {
+      "file": "calagopus.sh",
+      "app": "Calagopus",
+      "tags": [
+        "panel",
+        "game-server"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 40,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://calagopus.com/",
+      "author": "Jelcoo",
+      "has_update_script": true,
+      "install_script": "install/calagopus-install.sh"
     },
     {
       "file": "calibre-web.sh",
@@ -1634,6 +1527,44 @@
       "install_script": "install/casaos-install.sh"
     },
     {
+      "file": "casdoor.sh",
+      "app": "Casdoor",
+      "tags": [
+        "auth",
+        "sso",
+        "iam"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/casdoor/casdoor",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/casdoor-install.sh"
+    },
+    {
+      "file": "centos.sh",
+      "app": "CentOS",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "centos",
+      "version": "10",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.centos.org/centos-stream/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/centos-install.sh"
+    },
+    {
       "file": "certimate.sh",
       "app": "Certimate",
       "tags": [
@@ -1655,6 +1586,26 @@
       "install_script": "install/certimate-install.sh"
     },
     {
+      "file": "certmate.sh",
+      "app": "CertMate",
+      "tags": [
+        "ssl",
+        "certificates",
+        "acme"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/fabriziosalmi/certmate",
+      "author": "fabriziosalmi",
+      "has_update_script": true,
+      "install_script": "install/certmate-install.sh"
+    },
+    {
       "file": "changedetection.sh",
       "app": "Change Detection",
       "tags": [
@@ -1665,11 +1616,11 @@
       "ram": 4096,
       "disk": 10,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://changedetection.io/",
-      "author": "tteck (tteckster)",
+      "author": "tteck (tteckster) | Co-Author: CrazyWolf13, MickLesk",
       "has_update_script": true,
       "install_script": "install/changedetection-install.sh"
     },
@@ -1690,6 +1641,66 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/channels-install.sh"
+    },
+    {
+      "file": "chartdb.sh",
+      "app": "ChartDB",
+      "tags": [
+        "database",
+        "diagram",
+        "dev-tools"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/chartdb/chartdb",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chartdb-install.sh"
+    },
+    {
+      "file": "chatto.sh",
+      "app": "Chatto",
+      "tags": [
+        "chat",
+        "messaging"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/chattocorp/chatto",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chatto-install.sh"
+    },
+    {
+      "file": "chatwoot.sh",
+      "app": "Chatwoot",
+      "tags": [
+        "support",
+        "chat",
+        "helpdesk",
+        "crm"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.chatwoot.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chatwoot-install.sh"
     },
     {
       "file": "checkmate.sh",
@@ -1727,6 +1738,105 @@
       "author": "Michel Roegl-Brunner (michelroegl-brunner)",
       "has_update_script": true,
       "install_script": "install/checkmk-install.sh"
+    },
+    {
+      "file": "chevereto.sh",
+      "app": "Chevereto",
+      "tags": [
+        "image-hosting",
+        "gallery",
+        "media"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://chevereto.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chevereto-install.sh"
+    },
+    {
+      "file": "chirpstack.sh",
+      "app": "ChirpStack",
+      "tags": [
+        "lorawan",
+        "iot"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/chirpstack/chirpstack",
+      "author": "Tom Frenzel (tomfrenzel)",
+      "has_update_script": true,
+      "install_script": "install/chirpstack-install.sh"
+    },
+    {
+      "file": "chroma.sh",
+      "app": "Chroma",
+      "tags": [
+        "database",
+        "vector",
+        "ai"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/chroma-core/chroma",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chroma-install.sh"
+    },
+    {
+      "file": "cinephage.sh",
+      "app": "Cinephage",
+      "tags": [
+        "arr",
+        "media",
+        "torrent",
+        "usenet"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/MoldyTaint/Cinephage",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/cinephage-install.sh"
+    },
+    {
+      "file": "clamav.sh",
+      "app": "ClamAV",
+      "tags": [
+        "antivirus",
+        "security"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.clamav.net/",
+      "author": "cisox",
+      "has_update_script": true,
+      "install_script": "install/clamav-install.sh"
     },
     {
       "file": "cleanuparr.sh",
@@ -1791,11 +1901,11 @@
       "tags": [
         "network"
       ],
-      "cpu": 2,
+      "cpu": 1,
       "ram": 1024,
       "disk": 3,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://github.com/favonia/cloudflare-ddns",
@@ -1858,6 +1968,46 @@
       "author": "tteck | Co-Author: havardthom",
       "has_update_script": true,
       "install_script": "install/cockpit-install.sh"
+    },
+    {
+      "file": "coder.sh",
+      "app": "Coder",
+      "tags": [
+        "development",
+        "ide",
+        "workspaces"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/coder/coder",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/coder-install.sh"
+    },
+    {
+      "file": "colanode.sh",
+      "app": "Colanode",
+      "tags": [
+        "collaboration",
+        "notes",
+        "chat"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://colanode.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/colanode-install.sh"
     },
     {
       "file": "comfyui.sh",
@@ -1930,23 +2080,44 @@
       "install_script": "install/convertx-install.sh"
     },
     {
-      "file": "coolify.sh",
-      "app": "Coolify",
+      "file": "convex.sh",
+      "app": "Convex",
       "tags": [
-        "docker",
-        "paas"
+        "backend",
+        "database",
+        "realtime"
       ],
       "cpu": 2,
-      "ram": 4096,
-      "disk": 30,
+      "ram": 1024,
+      "disk": 4,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://coolify.io/",
+      "source_url": "https://github.com/get-convex/convex-backend",
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": null
+      "install_script": "install/convex-install.sh"
+    },
+    {
+      "file": "cookcli.sh",
+      "app": "CookCLI",
+      "tags": [
+        "recipes",
+        "cooking",
+        "food"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/cooklang/cookcli",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/cookcli-install.sh"
     },
     {
       "file": "coredns.sh",
@@ -2080,6 +2251,25 @@
       "install_script": "install/cyberchef-install.sh"
     },
     {
+      "file": "cypht.sh",
+      "app": "Cypht",
+      "tags": [
+        "email",
+        "webmail"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/cypht-org/cypht",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/cypht-install.sh"
+    },
+    {
       "file": "dagu.sh",
       "app": "Dagu",
       "tags": [
@@ -2116,6 +2306,25 @@
       "author": "tteck (tteckster) | Co-Author: CrazyWolf13",
       "has_update_script": true,
       "install_script": "install/dashy-install.sh"
+    },
+    {
+      "file": "databasement.sh",
+      "app": "Databasement",
+      "tags": [
+        "backup",
+        "database"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/David-Crty/databasement",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/databasement-install.sh"
     },
     {
       "file": "databasus.sh",
@@ -2230,6 +2439,64 @@
       "install_script": "install/deconz-install.sh"
     },
     {
+      "file": "decypharr.sh",
+      "app": "Decypharr",
+      "tags": [
+        "arr",
+        "debrid"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/sirrobot01/decypharr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/decypharr-install.sh"
+    },
+    {
+      "file": "deemix.sh",
+      "app": "Deemix",
+      "tags": [
+        "music",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/bambanah/deemix",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/deemix-install.sh"
+    },
+    {
+      "file": "defguard.sh",
+      "app": "Defguard",
+      "tags": [
+        "vpn",
+        "wireguard",
+        "sso"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/DefGuard/defguard",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/defguard-install.sh"
+    },
+    {
       "file": "degoog.sh",
       "app": "degoog",
       "tags": [
@@ -2267,6 +2534,63 @@
       "install_script": "install/deluge-install.sh"
     },
     {
+      "file": "devuan.sh",
+      "app": "Devuan",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "devuan",
+      "version": "5.0",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.devuan.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/devuan-install.sh"
+    },
+    {
+      "file": "dietpi.sh",
+      "app": "DietPi",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://dietpi.com/",
+      "author": "mews-se",
+      "has_update_script": true,
+      "install_script": "install/dietpi-install.sh"
+    },
+    {
+      "file": "directus.sh",
+      "app": "Directus",
+      "tags": [
+        "cms",
+        "api",
+        "database",
+        "headless"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://directus.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/directus-install.sh"
+    },
+    {
       "file": "discopanel.sh",
       "app": "DiscoPanel",
       "tags": [
@@ -2285,6 +2609,26 @@
       "install_script": "install/discopanel-install.sh"
     },
     {
+      "file": "discourse.sh",
+      "app": "Discourse",
+      "tags": [
+        "forum",
+        "community",
+        "discussion"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.discourse.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/discourse-install.sh"
+    },
+    {
       "file": "dispatcharr.sh",
       "app": "Dispatcharr",
       "tags": [
@@ -2292,7 +2636,7 @@
         "arr"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 4096,
       "disk": 8,
       "os": "debian",
       "version": "13",
@@ -2358,6 +2702,27 @@
       "install_script": "install/docmost-install.sh"
     },
     {
+      "file": "docspell.sh",
+      "app": "Docspell",
+      "tags": [
+        "documents",
+        "ocr",
+        "paperless",
+        "productivity"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://docspell.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/docspell-install.sh"
+    },
+    {
       "file": "docuseal.sh",
       "app": "DocuSeal",
       "tags": [
@@ -2395,6 +2760,25 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": null
+    },
+    {
+      "file": "dokuwiki.sh",
+      "app": "DokuWiki",
+      "tags": [
+        "wiki",
+        "documentation"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/dokuwiki/dokuwiki",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/dokuwiki-install.sh"
     },
     {
       "file": "dolibarr.sh",
@@ -2479,14 +2863,33 @@
       "cpu": 1,
       "ram": 1024,
       "disk": 8,
-      "os": "ubuntu",
-      "version": "24.04",
-      "unprivileged": false,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
       "gpu": false,
-      "source_url": "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-9.0&tabs=linux-ubuntu",
+      "source_url": "https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian",
       "author": "Kristian Skov",
       "has_update_script": true,
       "install_script": "install/dotnetaspwebapi-install.sh"
+    },
+    {
+      "file": "downtify.sh",
+      "app": "Downtify",
+      "tags": [
+        "music",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/henriquesebastiao/downtify",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/downtify-install.sh"
     },
     {
       "file": "drawdb.sh",
@@ -2524,6 +2927,44 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/drawio-install.sh"
+    },
+    {
+      "file": "dreeve.sh",
+      "app": "Dreeve",
+      "tags": [
+        "fitness",
+        "dashboard"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/dreeveapp/dreeve",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/dreeve-install.sh"
+    },
+    {
+      "file": "droppedneedle.sh",
+      "app": "DroppedNeedle",
+      "tags": [
+        "arr",
+        "media"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://droppedneedle.com/",
+      "author": "michelroegl-brunner | Co-Author: vhsdream",
+      "has_update_script": true,
+      "install_script": "install/droppedneedle-install.sh"
     },
     {
       "file": "duplicati.sh",
@@ -2582,6 +3023,25 @@
       "install_script": "install/ebusd-install.sh"
     },
     {
+      "file": "elasticsearch.sh",
+      "app": "Elasticsearch",
+      "tags": [
+        "database",
+        "search"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.elastic.co/elasticsearch",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/elasticsearch-install.sh"
+    },
+    {
       "file": "elementsynapse.sh",
       "app": "Element Synapse",
       "tags": [
@@ -2616,6 +3076,25 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/emby-install.sh"
+    },
+    {
+      "file": "emdash.sh",
+      "app": "EmDash",
+      "tags": [
+        "cms",
+        "blog"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/emdash-cms/emdash",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/emdash-install.sh"
     },
     {
       "file": "emqx.sh",
@@ -2653,6 +3132,26 @@
       "author": "johanngrobe",
       "has_update_script": true,
       "install_script": "install/endurain-install.sh"
+    },
+    {
+      "file": "engram.sh",
+      "app": "Engram",
+      "tags": [
+        "ai",
+        "mcp",
+        "memory"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Gentleman-Programming/engram",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/engram-install.sh"
     },
     {
       "file": "erpnext.sh",
@@ -2731,6 +3230,25 @@
       "install_script": "install/esphome-install.sh"
     },
     {
+      "file": "espocrm.sh",
+      "app": "EspoCRM",
+      "tags": [
+        "crm",
+        "business"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.espocrm.com/",
+      "author": "Masked-Kunsiquat",
+      "has_update_script": true,
+      "install_script": "install/espocrm-install.sh"
+    },
+    {
       "file": "etherpad.sh",
       "app": "Etherpad",
       "tags": [
@@ -2749,6 +3267,26 @@
       "author": "John McLear (JohnMcLear)",
       "has_update_script": true,
       "install_script": "install/etherpad-install.sh"
+    },
+    {
+      "file": "euro-office.sh",
+      "app": "Euro-Office",
+      "tags": [
+        "office",
+        "documents",
+        "collaboration"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Euro-Office/DocumentServer",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/euro-office-install.sh"
     },
     {
       "file": "evcc.sh",
@@ -2825,6 +3363,61 @@
       "install_script": "install/ezbookkeeping-install.sh"
     },
     {
+      "file": "factorio.sh",
+      "app": "Factorio",
+      "tags": [
+        "gaming"
+      ],
+      "cpu": 1,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.factorio.com/",
+      "author": "William Lindholm (LindholmLabs)",
+      "has_update_script": true,
+      "install_script": "install/factorio-install.sh"
+    },
+    {
+      "file": "faraday.sh",
+      "app": "Faraday",
+      "tags": [
+        "security",
+        "vulnerability"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/infobyte/faraday",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/faraday-install.sh"
+    },
+    {
+      "file": "fedora.sh",
+      "app": "Fedora",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "fedora",
+      "version": "43",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://fedoraproject.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/fedora-install.sh"
+    },
+    {
       "file": "feishin.sh",
       "app": "Feishin",
       "tags": [
@@ -2882,6 +3475,26 @@
       "install_script": "install/fileflows-install.sh"
     },
     {
+      "file": "firecrawl.sh",
+      "app": "Firecrawl",
+      "tags": [
+        "scraping",
+        "ai",
+        "crawler"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 30,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.firecrawl.dev/",
+      "author": "esatbayhan",
+      "has_update_script": true,
+      "install_script": "install/firecrawl-install.sh"
+    },
+    {
       "file": "firefly.sh",
       "app": "Firefly",
       "tags": [
@@ -2898,6 +3511,25 @@
       "author": "quantumryuu | Co-Author: Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/firefly-install.sh"
+    },
+    {
+      "file": "firefox-syncserver.sh",
+      "app": "Firefox-Syncserver",
+      "tags": [
+        "sync",
+        "firefox"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/mozilla-services/syncstorage-rs",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/firefox-syncserver-install.sh"
     },
     {
       "file": "fireshare.sh",
@@ -2992,6 +3624,47 @@
       "install_script": "install/flatnotes-install.sh"
     },
     {
+      "file": "fleet.sh",
+      "app": "Fleet",
+      "tags": [
+        "monitoring",
+        "device-management",
+        "security"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "ubuntu",
+      "version": "24.04",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/fleetdm/fleet",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/fleet-install.sh"
+    },
+    {
+      "file": "floppy.sh",
+      "app": "Floppy",
+      "tags": [
+        "media",
+        "tracker",
+        "movies",
+        "anime"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/dannyvfilms/Floppy",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/floppy-install.sh"
+    },
+    {
       "file": "fluid-calendar.sh",
       "app": "fluid-calendar",
       "tags": [
@@ -3047,6 +3720,25 @@
       "install_script": "install/foldergram-install.sh"
     },
     {
+      "file": "foldingathome.sh",
+      "app": "FoldingAtHome",
+      "tags": [
+        "science",
+        "distributed-computing"
+      ],
+      "cpu": 4,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/FoldingAtHome/fah-client-bastet",
+      "author": "MickLesk (CanbiZ) | Co-Author: 007hacky007",
+      "has_update_script": true,
+      "install_script": "install/foldingathome-install.sh"
+    },
+    {
       "file": "forgejo-runner.sh",
       "app": "Forgejo-Runner",
       "tags": [
@@ -3083,6 +3775,26 @@
       "install_script": "install/forgejo-install.sh"
     },
     {
+      "file": "formbricks.sh",
+      "app": "Formbricks",
+      "tags": [
+        "survey",
+        "feedback",
+        "forms"
+      ],
+      "cpu": 4,
+      "ram": 12288,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/formbricks/formbricks",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/formbricks-install.sh"
+    },
+    {
       "file": "freepbx.sh",
       "app": "FreePBX",
       "tags": [],
@@ -3097,6 +3809,25 @@
       "author": "Arian Nasr (arian-nasr)",
       "has_update_script": true,
       "install_script": "install/freepbx-install.sh"
+    },
+    {
+      "file": "freescout.sh",
+      "app": "FreeScout",
+      "tags": [
+        "helpdesk",
+        "ticketing"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/freescout-help-desk/freescout",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/freescout-install.sh"
     },
     {
       "file": "freshrss.sh",
@@ -3123,8 +3854,8 @@
         "nvr"
       ],
       "cpu": 8,
-      "ram": 4096,
-      "disk": 20,
+      "ram": 6144,
+      "disk": 25,
       "os": "debian",
       "version": "12",
       "unprivileged": false,
@@ -3177,7 +3908,7 @@
         "monitoring"
       ],
       "cpu": 1,
-      "ram": 512,
+      "ram": 2048,
       "disk": 4,
       "os": "debian",
       "version": "13",
@@ -3189,6 +3920,24 @@
       "install_script": "install/gatus-install.sh"
     },
     {
+      "file": "gentoo.sh",
+      "app": "Gentoo",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "gentoo",
+      "version": "current",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.gentoo.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/gentoo-install.sh"
+    },
+    {
       "file": "geopulse.sh",
       "app": "GeoPulse",
       "tags": [
@@ -3198,7 +3947,7 @@
       ],
       "cpu": 2,
       "ram": 1024,
-      "disk": 8,
+      "disk": 12,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -3247,6 +3996,25 @@
       "install_script": "install/gitea-mirror-install.sh"
     },
     {
+      "file": "gitea-runner.sh",
+      "app": "Gitea-Runner",
+      "tags": [
+        "ci",
+        "git"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://gitea.com/gitea/runner",
+      "author": "community-scripts",
+      "has_update_script": true,
+      "install_script": "install/gitea-runner-install.sh"
+    },
+    {
       "file": "gitea.sh",
       "app": "Gitea",
       "tags": [
@@ -3281,6 +4049,25 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/github-runner-install.sh"
+    },
+    {
+      "file": "gitlab.sh",
+      "app": "GitLab",
+      "tags": [
+        "git",
+        "devtools"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 40,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://about.gitlab.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/gitlab-install.sh"
     },
     {
       "file": "glance.sh",
@@ -3377,6 +4164,45 @@
       "install_script": "install/go2rtc-install.sh"
     },
     {
+      "file": "goatcounter.sh",
+      "app": "GoatCounter",
+      "tags": [
+        "analytics",
+        "privacy"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/arp242/goatcounter",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/goatcounter-install.sh"
+    },
+    {
+      "file": "godoxy.sh",
+      "app": "GoDoxy",
+      "tags": [
+        "reverse-proxy",
+        "webserver",
+        "network"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/yusing/godoxy",
+      "author": "MickLesk (CanbiZ) | Co-Authors: yusing",
+      "has_update_script": true,
+      "install_script": "install/godoxy-install.sh"
+    },
+    {
       "file": "gogs.sh",
       "app": "Gogs",
       "tags": [
@@ -3414,6 +4240,44 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/gokapi-install.sh"
+    },
+    {
+      "file": "gopeed.sh",
+      "app": "Gopeed",
+      "tags": [
+        "downloader",
+        "torrent"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/GopeedLab/gopeed",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/gopeed-install.sh"
+    },
+    {
+      "file": "gotenberg.sh",
+      "app": "Gotenberg",
+      "tags": [
+        "document",
+        "pdf"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 15,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/gotenberg/gotenberg",
+      "author": "CrazyWolf13",
+      "has_update_script": true,
+      "install_script": "install/gotenberg-install.sh"
     },
     {
       "file": "gotify.sh",
@@ -3509,6 +4373,26 @@
       "install_script": "install/graylog-install.sh"
     },
     {
+      "file": "grimmory.sh",
+      "app": "Grimmory",
+      "tags": [
+        "books",
+        "ebooks",
+        "library"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/grimmory-tools/grimmory",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/grimmory-install.sh"
+    },
+    {
       "file": "grist.sh",
       "app": "Grist",
       "tags": [
@@ -3585,6 +4469,64 @@
       "install_script": "install/gwn-manager-install.sh"
     },
     {
+      "file": "hammer.sh",
+      "app": "Hammer",
+      "tags": [
+        "writing",
+        "sync-server"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Darkrock-Studios/hammer-editor",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/hammer-install.sh"
+    },
+    {
+      "file": "haproxy.sh",
+      "app": "HAProxy",
+      "tags": [
+        "network",
+        "proxy"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.haproxy.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/haproxy-install.sh"
+    },
+    {
+      "file": "hatchet.sh",
+      "app": "Hatchet",
+      "tags": [
+        "workflow",
+        "queue",
+        "automation"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/hatchet-dev/hatchet",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/hatchet-install.sh"
+    },
+    {
       "file": "headscale.sh",
       "app": "Headscale",
       "tags": [
@@ -3619,6 +4561,25 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/healthchecks-install.sh"
+    },
+    {
+      "file": "hedgedoc.sh",
+      "app": "HedgeDoc",
+      "tags": [
+        "notes",
+        "markdown"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/hedgedoc/hedgedoc",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/hedgedoc-install.sh"
     },
     {
       "file": "heimdall-dashboard.sh",
@@ -3676,6 +4637,22 @@
       "author": "miviro",
       "has_update_script": true,
       "install_script": "install/hev-socks5-server-install.sh"
+    },
+    {
+      "file": "hister.sh",
+      "app": "Hister",
+      "tags": [],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "12",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": null,
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": false,
+      "install_script": null
     },
     {
       "file": "hivemq.sh",
@@ -3829,6 +4806,46 @@
       "install_script": "install/homer-install.sh"
     },
     {
+      "file": "hometube.sh",
+      "app": "HomeTube",
+      "tags": [
+        "media",
+        "youtube",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/EgalitarianMonkey/hometube",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/hometube-install.sh"
+    },
+    {
+      "file": "honcho.sh",
+      "app": "Honcho",
+      "tags": [
+        "ai",
+        "memory",
+        "agents"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/plastic-labs/honcho",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/honcho-install.sh"
+    },
+    {
       "file": "hoodik.sh",
       "app": "Hoodik",
       "tags": [
@@ -3861,7 +4878,7 @@
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://github.com/danielbrendel/hortusfox-web",
-      "author": "MickLesk (CanbiZ)",
+      "author": "MickLesk (CanbiZ) | Co-Author: Tom Frenzel (tomfrenzel)",
       "has_update_script": true,
       "install_script": "install/hortusfox-install.sh"
     },
@@ -3900,6 +4917,45 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/hyperion-install.sh"
+    },
+    {
+      "file": "ideon.sh",
+      "app": "Ideon",
+      "tags": [
+        "notes",
+        "canvas",
+        "collaboration"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/3xpyth0n/ideon",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/ideon-install.sh"
+    },
+    {
+      "file": "ignis.sh",
+      "app": "Ignis",
+      "tags": [
+        "notes",
+        "obsidian"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Nystik-gh/ignis",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/ignis-install.sh"
     },
     {
       "file": "igotify.sh",
@@ -3946,7 +5002,7 @@
         "slideshow"
       ],
       "cpu": 1,
-      "ram": 1024,
+      "ram": 2048,
       "disk": 8,
       "os": "debian",
       "version": "13",
@@ -3992,6 +5048,26 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/influxdb-install.sh"
+    },
+    {
+      "file": "inngest.sh",
+      "app": "Inngest",
+      "tags": [
+        "automation",
+        "queue",
+        "workflow"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/inngest/inngest",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/inngest-install.sh"
     },
     {
       "file": "inspircd.sh",
@@ -4219,23 +5295,22 @@
       "install_script": "install/jackett-install.sh"
     },
     {
-      "file": "jeedom.sh",
-      "app": "Jeedom",
+      "file": "jdownloader.sh",
+      "app": "JDownloader",
       "tags": [
-        "automation",
-        "smarthome"
+        "downloader"
       ],
       "cpu": 2,
-      "ram": 2048,
-      "disk": 16,
+      "ram": 1024,
+      "disk": 8,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://jeedom.com/",
-      "author": "Mips2648",
+      "source_url": "https://jdownloader.org/",
+      "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": "install/jeedom-install.sh"
+      "install_script": "install/jdownloader-install.sh"
     },
     {
       "file": "jellyfin.sh",
@@ -4303,7 +5378,7 @@
       "ram": 4096,
       "disk": 12,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://jitsi.org/",
@@ -4349,6 +5424,44 @@
       "install_script": "install/jotty-install.sh"
     },
     {
+      "file": "journiv.sh",
+      "app": "Journiv",
+      "tags": [
+        "journal",
+        "notes"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/journiv/journiv-app",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/journiv-install.sh"
+    },
+    {
+      "file": "jumpserver.sh",
+      "app": "JumpServer",
+      "tags": [
+        "bastion-host",
+        "pam"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 50,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.jumpserver.org/",
+      "author": "N\u00edcolas Pastorello (opastorello)",
+      "has_update_script": true,
+      "install_script": "install/jumpserver-install.sh"
+    },
+    {
       "file": "jupyternotebook.sh",
       "app": "JupyterNotebook",
       "tags": [
@@ -4368,6 +5481,24 @@
       "install_script": "install/jupyternotebook-install.sh"
     },
     {
+      "file": "kalilinux.sh",
+      "app": "Kali Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "kali",
+      "version": "current",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.kali.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/kalilinux-install.sh"
+    },
+    {
       "file": "kan.sh",
       "app": "Kan",
       "tags": [
@@ -4385,6 +5516,25 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/kan-install.sh"
+    },
+    {
+      "file": "kaneo.sh",
+      "app": "Kaneo",
+      "tags": [
+        "project-management",
+        "productivity"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/usekaneo/kaneo",
+      "author": "onionrings29",
+      "has_update_script": true,
+      "install_script": "install/kaneo-install.sh"
     },
     {
       "file": "kapowarr.sh",
@@ -4457,6 +5607,25 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/kavita-install.sh"
+    },
+    {
+      "file": "keeper.sh",
+      "app": "Keeper",
+      "tags": [
+        "calendar",
+        "sync"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ridafkih/keeper.sh",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/keeper-install.sh"
     },
     {
       "file": "keycloak.sh",
@@ -4701,6 +5870,45 @@
       "install_script": "install/kutt-install.sh"
     },
     {
+      "file": "kyoo.sh",
+      "app": "Kyoo",
+      "tags": [
+        "media",
+        "streaming"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/zoriya/Kyoo",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/kyoo-install.sh"
+    },
+    {
+      "file": "langflow.sh",
+      "app": "Langflow",
+      "tags": [
+        "ai",
+        "llm",
+        "agents"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/langflow-ai/langflow",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/langflow-install.sh"
+    },
+    {
       "file": "languagetool.sh",
       "app": "LanguageTool",
       "tags": [
@@ -4775,6 +5983,24 @@
       "install_script": "install/leantime-install.sh"
     },
     {
+      "file": "lemonade-server.sh",
+      "app": "Lemonade-Server",
+      "tags": [
+        "ai"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 80,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/lemonade-sdk/lemonade",
+      "author": "Jamie (jamiej)",
+      "has_update_script": true,
+      "install_script": "install/lemonade-server-install.sh"
+    },
+    {
       "file": "librechat.sh",
       "app": "LibreChat",
       "tags": [
@@ -4794,6 +6020,25 @@
       "install_script": "install/librechat-install.sh"
     },
     {
+      "file": "libredbstudio.sh",
+      "app": "LibreDB Studio",
+      "tags": [
+        "database",
+        "sql"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://libredb.org",
+      "author": "Yusuf Gundogdu (yusuf-gundogdu)",
+      "has_update_script": true,
+      "install_script": "install/libredbstudio-install.sh"
+    },
+    {
       "file": "librenms.sh",
       "app": "LibreNMS",
       "tags": [
@@ -4801,7 +6046,7 @@
       ],
       "cpu": 2,
       "ram": 2048,
-      "disk": 4,
+      "disk": 8,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -4868,6 +6113,25 @@
       "install_script": "install/lidarr-install.sh"
     },
     {
+      "file": "lidify.sh",
+      "app": "Lidify",
+      "tags": [
+        "arr",
+        "music"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/TheWicklowWolf/Lidify",
+      "author": "Tim Moore (angusmaul)",
+      "has_update_script": true,
+      "install_script": "install/lidify-install.sh"
+    },
+    {
       "file": "limesurvey.sh",
       "app": "LimeSurvey",
       "tags": [
@@ -4884,6 +6148,25 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/limesurvey-install.sh"
+    },
+    {
+      "file": "lingarr.sh",
+      "app": "Lingarr",
+      "tags": [
+        "arr",
+        "subtitles"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/lingarr-translate/lingarr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/lingarr-install.sh"
     },
     {
       "file": "linkding.sh",
@@ -4939,6 +6222,43 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/linkwarden-install.sh"
+    },
+    {
+      "file": "linuxmint.sh",
+      "app": "Linux Mint",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "mint",
+      "version": "zena",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://linuxmint.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/linuxmint-install.sh"
+    },
+    {
+      "file": "listenarr.sh",
+      "app": "Listenarr",
+      "tags": [
+        "arr",
+        "audiobook"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Listenarrs/Listenarr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/listenarr-install.sh"
     },
     {
       "file": "listmonk.sh",
@@ -5046,6 +6366,45 @@
       "author": "BillyOutlast",
       "has_update_script": true,
       "install_script": "install/localagi-install.sh"
+    },
+    {
+      "file": "localai.sh",
+      "app": "LocalAI",
+      "tags": [
+        "ai",
+        "llm",
+        "api"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 30,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://localai.io",
+      "author": "Bryan Lieberman (BryanCLieberman)",
+      "has_update_script": true,
+      "install_script": "install/localai-install.sh"
+    },
+    {
+      "file": "logseq.sh",
+      "app": "Logseq",
+      "tags": [
+        "notes",
+        "knowledge-base"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://logseq.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/logseq-install.sh"
     },
     {
       "file": "loki.sh",
@@ -5178,6 +6537,47 @@
       "install_script": "install/mail-archiver-install.sh"
     },
     {
+      "file": "mailpit.sh",
+      "app": "Mailpit",
+      "tags": [
+        "smtp",
+        "email",
+        "testing",
+        "development"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://mailpit.axllent.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/mailpit-install.sh"
+    },
+    {
+      "file": "maintainerr.sh",
+      "app": "Maintainerr",
+      "tags": [
+        "media",
+        "arr",
+        "cleanup"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 24,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Maintainerr/Maintainerr",
+      "author": "Karolis Stanelis (kstanelis)",
+      "has_update_script": true,
+      "install_script": "install/maintainerr-install.sh"
+    },
+    {
       "file": "managemydamnlife.sh",
       "app": "Manage My Damn Life",
       "tags": [
@@ -5233,6 +6633,86 @@
       "install_script": "install/mariadb-install.sh"
     },
     {
+      "file": "marimo.sh",
+      "app": "marimo",
+      "tags": [
+        "notebook",
+        "python",
+        "data"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/marimo-team/marimo",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/marimo-install.sh"
+    },
+    {
+      "file": "martin.sh",
+      "app": "Martin",
+      "tags": [
+        "maps",
+        "gis",
+        "tiles"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/maplibre/martin",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/martin-install.sh"
+    },
+    {
+      "file": "mastodon.sh",
+      "app": "Mastodon",
+      "tags": [
+        "social",
+        "fediverse",
+        "activitypub"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/mastodon/mastodon",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/mastodon-install.sh"
+    },
+    {
+      "file": "mathesar.sh",
+      "app": "Mathesar",
+      "tags": [
+        "database",
+        "postgresql",
+        "spreadsheet"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/mathesar-foundation/mathesar",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/mathesar-install.sh"
+    },
+    {
       "file": "matomo.sh",
       "app": "Matomo",
       "tags": [
@@ -5251,6 +6731,25 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/matomo-install.sh"
+    },
+    {
+      "file": "matter-hub.sh",
+      "app": "Matter-Hub",
+      "tags": [
+        "smarthome",
+        "matter"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/RiDDiX/home-assistant-matter-hub",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/matter-hub-install.sh"
     },
     {
       "file": "matter-server.sh",
@@ -5654,23 +7153,60 @@
       "install_script": "install/mqtt-install.sh"
     },
     {
-      "file": "musicseerr.sh",
-      "app": "MusicSeerr",
+      "file": "mumble.sh",
+      "app": "Mumble",
       "tags": [
-        "arr",
+        "voice",
+        "chat",
+        "gaming"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.mumble.info/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/mumble-install.sh"
+    },
+    {
+      "file": "musicgrabber.sh",
+      "app": "MusicGrabber",
+      "tags": [
+        "music",
+        "downloader",
         "media"
       ],
       "cpu": 2,
-      "ram": 4096,
+      "ram": 2048,
       "disk": 8,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://musicseerr.com/",
-      "author": "michelroegl-brunner",
+      "source_url": "https://gitlab.com/g33kphr33k/musicgrabber",
+      "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": "install/musicseerr-install.sh"
+      "install_script": "install/musicgrabber-install.sh"
+    },
+    {
+      "file": "musicseerr.sh",
+      "app": "MusicSeerr",
+      "tags": [],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "12",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": null,
+      "author": "michelroegl-brunner | Co-Author: vhsdream",
+      "has_update_script": false,
+      "install_script": null
     },
     {
       "file": "myip.sh",
@@ -5679,7 +7215,7 @@
         "network"
       ],
       "cpu": 2,
-      "ram": 1024,
+      "ram": 2048,
       "disk": 4,
       "os": "debian",
       "version": "13",
@@ -5792,7 +7328,7 @@
         "crm"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 3072,
       "disk": 8,
       "os": "debian",
       "version": "13",
@@ -5833,7 +7369,7 @@
       "ram": 4096,
       "disk": 12,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": true,
       "source_url": "https://neko.m1k1o.net/",
@@ -5858,6 +7394,25 @@
       "author": "tteck | Co-Author: havardthom",
       "has_update_script": true,
       "install_script": "install/neo4j-install.sh"
+    },
+    {
+      "file": "netalertx.sh",
+      "app": "NetAlertX",
+      "tags": [
+        "network",
+        "monitoring"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/netalertx/NetAlertX",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/netalertx-install.sh"
     },
     {
       "file": "netbird.sh",
@@ -5917,6 +7472,85 @@
       "install_script": "install/netbox-install.sh"
     },
     {
+      "file": "netronome.sh",
+      "app": "Netronome",
+      "tags": [
+        "network",
+        "monitoring",
+        "speedtest"
+      ],
+      "cpu": 2,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/autobrr/netronome",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/netronome-install.sh"
+    },
+    {
+      "file": "networkoptimizer.sh",
+      "app": "NetworkOptimizer",
+      "tags": [
+        "network",
+        "monitoring",
+        "unifi"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Ozark-Connect/NetworkOptimizer",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/networkoptimizer-install.sh"
+    },
+    {
+      "file": "new-api.sh",
+      "app": "New-API",
+      "tags": [
+        "ai",
+        "llm",
+        "gateway"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/QuantumNous/new-api",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/new-api-install.sh"
+    },
+    {
+      "file": "newt.sh",
+      "app": "Newt",
+      "tags": [
+        "network",
+        "tunnel"
+      ],
+      "cpu": 1,
+      "ram": 256,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/fosrl/newt",
+      "author": "Arubinu",
+      "has_update_script": true,
+      "install_script": "install/newt-install.sh"
+    },
+    {
       "file": "nextcloudpi.sh",
       "app": "NextCloudPi",
       "tags": [
@@ -5926,13 +7560,33 @@
       "ram": 2048,
       "disk": 8,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://nextcloudpi.com/",
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/nextcloudpi-install.sh"
+    },
+    {
+      "file": "nextdns.sh",
+      "app": "NextDNS",
+      "tags": [
+        "dns",
+        "adblock",
+        "network"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://nextdns.io",
+      "author": "Nick Berardi (nberardi)",
+      "has_update_script": true,
+      "install_script": "install/nextdns-install.sh"
     },
     {
       "file": "nexterm.sh",
@@ -5990,6 +7644,26 @@
       "install_script": "install/nextpvr-install.sh"
     },
     {
+      "file": "nezha.sh",
+      "app": "Nezha",
+      "tags": [
+        "monitoring",
+        "infrastructure",
+        "analytics"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/nezhahq/nezha",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/nezha-install.sh"
+    },
+    {
       "file": "nginx-ui.sh",
       "app": "Nginx-UI",
       "tags": [
@@ -6028,6 +7702,25 @@
       "install_script": "install/nginxproxymanager-install.sh"
     },
     {
+      "file": "nightingale.sh",
+      "app": "Nightingale",
+      "tags": [
+        "monitoring",
+        "alerting"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ccfos/nightingale",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/nightingale-install.sh"
+    },
+    {
       "file": "nightscout.sh",
       "app": "Nightscout",
       "tags": [
@@ -6044,24 +7737,6 @@
       "author": "aendel",
       "has_update_script": true,
       "install_script": "install/nightscout-install.sh"
-    },
-    {
-      "file": "nocodb.sh",
-      "app": "NocoDB",
-      "tags": [
-        "noCode"
-      ],
-      "cpu": 1,
-      "ram": 1024,
-      "disk": 4,
-      "os": "debian",
-      "version": "13",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://www.nocodb.com/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/nocodb-install.sh"
     },
     {
       "file": "node-red.sh",
@@ -6118,6 +7793,45 @@
       "install_script": "install/nodecast-tv-install.sh"
     },
     {
+      "file": "nogon.sh",
+      "app": "Nogon",
+      "tags": [
+        "search",
+        "browser-history",
+        "personal"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/asciimoo/nogon",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/nogon-install.sh"
+    },
+    {
+      "file": "norish.sh",
+      "app": "Norish",
+      "tags": [
+        "recipes",
+        "meal-planning"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/norish-recipes/norish",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/norish-install.sh"
+    },
+    {
       "file": "notediscovery.sh",
       "app": "NoteDiscovery",
       "tags": [
@@ -6136,6 +7850,25 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/notediscovery-install.sh"
+    },
+    {
+      "file": "notemark.sh",
+      "app": "Note Mark",
+      "tags": [
+        "notes",
+        "markdown"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/enchant97/note-mark",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/notemark-install.sh"
     },
     {
       "file": "notifiarr.sh",
@@ -6193,6 +7926,25 @@
       "install_script": "install/ntfy-install.sh"
     },
     {
+      "file": "ntopng.sh",
+      "app": "ntopng",
+      "tags": [
+        "network",
+        "monitoring"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.ntop.org/products/traffic-analysis/ntop/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/ntopng-install.sh"
+    },
+    {
       "file": "nxwitness.sh",
       "app": "NxWitness",
       "tags": [
@@ -6248,6 +8000,25 @@
       "install_script": "install/oauth2-proxy-install.sh"
     },
     {
+      "file": "obsidian-livesync.sh",
+      "app": "Obsidian-LiveSync",
+      "tags": [
+        "documents",
+        "notes"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/vrtmrz/obsidian-livesync",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/obsidian-livesync-install.sh"
+    },
+    {
       "file": "octoprint.sh",
       "app": "OctoPrint",
       "tags": [
@@ -6275,7 +8046,7 @@
       "ram": 2048,
       "disk": 6,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://github.com/odoo/odoo",
@@ -6312,7 +8083,7 @@
       "ram": 3072,
       "disk": 8,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://www.tp-link.com/us/support/download/omada-software-controller/",
@@ -6337,6 +8108,26 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/ombi-install.sh"
+    },
+    {
+      "file": "omniroute.sh",
+      "app": "OmniRoute",
+      "tags": [
+        "ai",
+        "gateway",
+        "llm"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/diegosouzapw/OmniRoute",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/omniroute-install.sh"
     },
     {
       "file": "omnitools.sh",
@@ -6395,6 +8186,26 @@
       "install_script": "install/onedev-install.sh"
     },
     {
+      "file": "onetimesecret.sh",
+      "app": "OneTimeSecret",
+      "tags": [
+        "security",
+        "privacy",
+        "secrets"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://onetimesecret.com/",
+      "author": "Hai Tran (epiHATR)",
+      "has_update_script": true,
+      "install_script": "install/onetimesecret-install.sh"
+    },
+    {
       "file": "onlyoffice.sh",
       "app": "ONLYOFFICE",
       "tags": [
@@ -6434,6 +8245,25 @@
       "install_script": "install/open-archiver-install.sh"
     },
     {
+      "file": "openbao.sh",
+      "app": "OpenBao",
+      "tags": [
+        "security",
+        "secrets"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://openbao.org/",
+      "author": "Marc Went (Dunky13)",
+      "has_update_script": true,
+      "install_script": "install/openbao-install.sh"
+    },
+    {
       "file": "opencloud.sh",
       "app": "OpenCloud",
       "tags": [
@@ -6451,6 +8281,24 @@
       "author": "vhsdream",
       "has_update_script": true,
       "install_script": "install/opencloud-install.sh"
+    },
+    {
+      "file": "openeuler.sh",
+      "app": "openEuler",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "openeuler",
+      "version": "25.03",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.openeuler.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/openeuler-install.sh"
     },
     {
       "file": "opengist.sh",
@@ -6471,6 +8319,25 @@
       "install_script": "install/opengist-install.sh"
     },
     {
+      "file": "opengym.sh",
+      "app": "openGym",
+      "tags": [
+        "health",
+        "fitness"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/DuarteSantos8/openGym",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/opengym-install.sh"
+    },
+    {
       "file": "openhab.sh",
       "app": "openHAB",
       "tags": [
@@ -6487,6 +8354,25 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/openhab-install.sh"
+    },
+    {
+      "file": "openlist.sh",
+      "app": "OpenList",
+      "tags": [
+        "files",
+        "storage"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/OpenListTeam/OpenList/",
+      "author": "uchouT (uchouT)",
+      "has_update_script": true,
+      "install_script": "install/openlist-install.sh"
     },
     {
       "file": "openobserve.sh",
@@ -6526,6 +8412,24 @@
       "install_script": "install/openproject-install.sh"
     },
     {
+      "file": "opensuse.sh",
+      "app": "openSUSE",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "opensuse",
+      "version": "16.0",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.opensuse.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/opensuse-install.sh"
+    },
+    {
       "file": "openthread-br.sh",
       "app": "OpenThread-BR",
       "tags": [
@@ -6545,6 +8449,26 @@
       "author": "MickLesk (CanbiZ) | Co-Author: Tom Frenzel (tomfrenzel)",
       "has_update_script": true,
       "install_script": "install/openthread-br-install.sh"
+    },
+    {
+      "file": "openviking.sh",
+      "app": "OpenViking",
+      "tags": [
+        "ai",
+        "memory",
+        "rag"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "author": "Marcos Felipe (mfelipe)",
+      "has_update_script": true,
+      "install_script": "install/openviking-install.sh"
     },
     {
       "file": "openwebui.sh",
@@ -6602,6 +8526,43 @@
       "author": "emoscardini",
       "has_update_script": true,
       "install_script": "install/openziti-tunnel-install.sh"
+    },
+    {
+      "file": "oraclelinux.sh",
+      "app": "Oracle Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "oracle",
+      "version": "9",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.oracle.com/linux/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/oraclelinux-install.sh"
+    },
+    {
+      "file": "orb.sh",
+      "app": "Orb",
+      "tags": [
+        "network",
+        "monitoring"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://orb.net/",
+      "author": "angusmaul",
+      "has_update_script": true,
+      "install_script": "install/orb-install.sh"
     },
     {
       "file": "ots.sh",
@@ -6694,14 +8655,33 @@
       "install_script": "install/ownfoil-install.sh"
     },
     {
+      "file": "owntracks-recorder.sh",
+      "app": "OwnTracks-Recorder",
+      "tags": [
+        "smarthome",
+        "tracking"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/owntracks/recorder",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/owntracks-recorder-install.sh"
+    },
+    {
       "file": "oxicloud.sh",
       "app": "OxiCloud",
       "tags": [
         "files",
         "documents"
       ],
-      "cpu": 4,
-      "ram": 6144,
+      "cpu": 2,
+      "ram": 2048,
       "disk": 20,
       "os": "debian",
       "version": "13",
@@ -6757,7 +8737,7 @@
         "dev-tools"
       ],
       "cpu": 4,
-      "ram": 8192,
+      "ram": 10240,
       "disk": 20,
       "os": "debian",
       "version": "13",
@@ -6880,6 +8860,26 @@
       "install_script": "install/passbolt-install.sh"
     },
     {
+      "file": "passwordpusher.sh",
+      "app": "PasswordPusher",
+      "tags": [
+        "security",
+        "sharing",
+        "password"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/pglombardo/PasswordPusher",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/passwordpusher-install.sh"
+    },
+    {
       "file": "patchmon.sh",
       "app": "PatchMon",
       "tags": [
@@ -6887,7 +8887,7 @@
       ],
       "cpu": 2,
       "ram": 2048,
-      "disk": 4,
+      "disk": 8,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -6935,6 +8935,45 @@
       "author": "tteck (tteckster) | Co-Author: remz1337",
       "has_update_script": true,
       "install_script": "install/peanut-install.sh"
+    },
+    {
+      "file": "peertube.sh",
+      "app": "PeerTube",
+      "tags": [
+        "media",
+        "video",
+        "fediverse"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 40,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/Chocobozzz/PeerTube",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/peertube-install.sh"
+    },
+    {
+      "file": "pegaprox.sh",
+      "app": "PegaProx",
+      "tags": [
+        "proxmox",
+        "management"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/PegaProx/project-pegaprox",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/pegaprox-install.sh"
     },
     {
       "file": "pelican-panel.sh",
@@ -7042,10 +9081,29 @@
       "version": "13",
       "unprivileged": true,
       "gpu": true,
-      "source_url": "https://github.com/kieraneglin/pinchflat",
+      "source_url": "https://github.com/TheBadFella/Pinchflat-NGX",
       "author": "nnsense",
       "has_update_script": true,
       "install_script": "install/pinchflat-install.sh"
+    },
+    {
+      "file": "pixelfed.sh",
+      "app": "Pixelfed",
+      "tags": [
+        "fediverse",
+        "social"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://pixelfed.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/pixelfed-install.sh"
     },
     {
       "file": "plane.sh",
@@ -7196,6 +9254,25 @@
       "install_script": "install/podman-install.sh"
     },
     {
+      "file": "portabase.sh",
+      "app": "Portabase",
+      "tags": [
+        "database",
+        "backup"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 15,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://portabase.io",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/portabase-install.sh"
+    },
+    {
       "file": "postgresql.sh",
       "app": "PostgreSQL",
       "tags": [
@@ -7250,6 +9327,45 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/powerdns-install.sh"
+    },
+    {
+      "file": "poznote.sh",
+      "app": "Poznote",
+      "tags": [
+        "notes",
+        "documentation",
+        "php"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/timothepoznanski/poznote",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/poznote-install.sh"
+    },
+    {
+      "file": "pricebuddy.sh",
+      "app": "PriceBuddy",
+      "tags": [
+        "shopping",
+        "price-tracker"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/jez500/pricebuddy",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/pricebuddy-install.sh"
     },
     {
       "file": "privatebin.sh",
@@ -7421,6 +9537,25 @@
       "install_script": "install/prowlarr-install.sh"
     },
     {
+      "file": "proxcenter.sh",
+      "app": "ProxCenter",
+      "tags": [
+        "proxmox",
+        "management"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/adminsyspro/proxcenter-ui",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/proxcenter-install.sh"
+    },
+    {
       "file": "proxmox-backup-server.sh",
       "app": "Proxmox-Backup-Server",
       "tags": [
@@ -7482,7 +9617,7 @@
         "automation"
       ],
       "cpu": 1,
-      "ram": 512,
+      "ram": 2048,
       "disk": 3,
       "os": "debian",
       "version": "13",
@@ -7565,6 +9700,64 @@
       "author": "michelroegl-brunner",
       "has_update_script": true,
       "install_script": "install/pve-scripts-local-install.sh"
+    },
+    {
+      "file": "pve-ups.sh",
+      "app": "PVE-UPS",
+      "tags": [
+        "proxmox",
+        "ups",
+        "monitoring",
+        "network"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ffind-dev/pve-ups",
+      "author": "CrazyWolf13",
+      "has_update_script": true,
+      "install_script": "install/pve-ups-install.sh"
+    },
+    {
+      "file": "pyload.sh",
+      "app": "pyLoad",
+      "tags": [
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/pyload/pyload",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/pyload-install.sh"
+    },
+    {
+      "file": "qbit-manage.sh",
+      "app": "qBit-Manage",
+      "tags": [
+        "arr",
+        "torrent"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/StuffAnThings/qbit_manage",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/qbit-manage-install.sh"
     },
     {
       "file": "qbittorrent.sh",
@@ -7694,6 +9887,45 @@
       "install_script": "install/radicale-install.sh"
     },
     {
+      "file": "rauthy.sh",
+      "app": "Rauthy",
+      "tags": [
+        "auth",
+        "sso",
+        "oidc"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/sebadob/rauthy",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/rauthy-install.sh"
+    },
+    {
+      "file": "razzia.sh",
+      "app": "Razzia",
+      "tags": [
+        "quiz",
+        "games"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Ralex91/Razzia",
+      "author": "Owen Voke (owenvoke)",
+      "has_update_script": true,
+      "install_script": "install/razzia-install.sh"
+    },
+    {
       "file": "rclone.sh",
       "app": "Rclone",
       "tags": [
@@ -7742,30 +9974,10 @@
       "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://rxresume.org",
+      "source_url": "https://rxresu.me/",
       "author": "vhsdream | MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/reactive-resume-install.sh"
-    },
-    {
-      "file": "readarr.sh",
-      "app": "Readarr",
-      "tags": [
-        "media",
-        "comic",
-        "eBook"
-      ],
-      "cpu": 2,
-      "ram": 1024,
-      "disk": 4,
-      "os": "debian",
-      "version": "13",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://readarr.com/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/readarr-install.sh"
     },
     {
       "file": "readeck.sh",
@@ -7784,6 +9996,45 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/readeck-install.sh"
+    },
+    {
+      "file": "readmeabook.sh",
+      "app": "ReadMeABook",
+      "tags": [
+        "arr",
+        "audiobook"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/kikootwo/ReadMeABook",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/readmeabook-install.sh"
+    },
+    {
+      "file": "reconya.sh",
+      "app": "Reconya",
+      "tags": [
+        "network",
+        "discovery",
+        "security"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Dyneteq/reconya",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/reconya-install.sh"
     },
     {
       "file": "recyclarr.sh",
@@ -7817,7 +10068,7 @@
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://redis.io/",
-      "author": "tteck (tteckster)",
+      "author": "tteck (tteckster) | MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/redis-install.sh"
     },
@@ -7876,6 +10127,24 @@
       "install_script": "install/revealjs-install.sh"
     },
     {
+      "file": "rockylinux.sh",
+      "app": "Rocky Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "rockylinux",
+      "version": "10",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://rockylinux.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/rockylinux-install.sh"
+    },
+    {
       "file": "romm.sh",
       "app": "RomM",
       "tags": [
@@ -7892,6 +10161,26 @@
       "author": "MickLesk (CanbiZ) | DevelopmentCats | AlphaLawless",
       "has_update_script": true,
       "install_script": "install/romm-install.sh"
+    },
+    {
+      "file": "rss-bridge.sh",
+      "app": "RSS-Bridge",
+      "tags": [
+        "rss",
+        "feed",
+        "bridge"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://rss-bridge.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/rss-bridge-install.sh"
     },
     {
       "file": "runtipi.sh",
@@ -7928,6 +10217,25 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/rustdeskserver-install.sh"
+    },
+    {
+      "file": "rustfs.sh",
+      "app": "RustFS",
+      "tags": [
+        "storage",
+        "s3"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/rustfs/rustfs",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/rustfs-install.sh"
     },
     {
       "file": "rustypaste.sh",
@@ -7984,6 +10292,25 @@
       "author": "tteck (tteckster) | Co-Author: MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/sabnzbd-install.sh"
+    },
+    {
+      "file": "safebucket.sh",
+      "app": "Safebucket",
+      "tags": [
+        "files",
+        "sharing"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/safebucket/safebucket",
+      "author": "renizmy",
+      "has_update_script": true,
+      "install_script": "install/safebucket-install.sh"
     },
     {
       "file": "salt.sh",
@@ -8060,6 +10387,46 @@
       "install_script": "install/scraparr-install.sh"
     },
     {
+      "file": "scrutiny.sh",
+      "app": "Scrutiny",
+      "tags": [
+        "monitoring",
+        "smart",
+        "disk"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/AnalogJ/scrutiny",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/scrutiny-install.sh"
+    },
+    {
+      "file": "seanime.sh",
+      "app": "Seanime",
+      "tags": [
+        "media",
+        "anime",
+        "manga"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://seanime.app/",
+      "author": "hasan-ismail",
+      "has_update_script": true,
+      "install_script": "install/seanime-install.sh"
+    },
+    {
       "file": "searxng.sh",
       "app": "SearXNG",
       "tags": [
@@ -8096,6 +10463,25 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/seaweedfs-install.sh"
+    },
+    {
+      "file": "securo.sh",
+      "app": "Securo",
+      "tags": [
+        "finance",
+        "self-hosted"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/securo-finance/securo",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/securo-install.sh"
     },
     {
       "file": "seelf.sh",
@@ -8208,6 +10594,26 @@
       "install_script": "install/shinobi-install.sh"
     },
     {
+      "file": "shiori.sh",
+      "app": "Shiori",
+      "tags": [
+        "bookmarks",
+        "read-it-later",
+        "notes"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/go-shiori/shiori",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/shiori-install.sh"
+    },
+    {
       "file": "shlink.sh",
       "app": "Shlink",
       "tags": [
@@ -8228,6 +10634,25 @@
       "install_script": "install/shlink-install.sh"
     },
     {
+      "file": "shoko.sh",
+      "app": "Shoko",
+      "tags": [
+        "media",
+        "anime"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ShokoAnime/ShokoServer",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/shoko-install.sh"
+    },
+    {
       "file": "signoz.sh",
       "app": "SigNoz",
       "tags": [
@@ -8246,6 +10671,25 @@
       "install_script": "install/signoz-install.sh"
     },
     {
+      "file": "silo.sh",
+      "app": "Silo",
+      "tags": [
+        "storage",
+        "s3"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/pgsty/silo",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/silo-install.sh"
+    },
+    {
       "file": "silverbullet.sh",
       "app": "Silverbullet",
       "tags": [
@@ -8262,6 +10706,26 @@
       "author": "Dominik Siebel (dsiebel)",
       "has_update_script": true,
       "install_script": "install/silverbullet-install.sh"
+    },
+    {
+      "file": "simplelogin.sh",
+      "app": "SimpleLogin",
+      "tags": [
+        "email",
+        "privacy",
+        "alias"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/simple-login/app",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/simplelogin-install.sh"
     },
     {
       "file": "slskd.sh",
@@ -8357,6 +10821,26 @@
       "install_script": "install/snowshare-install.sh"
     },
     {
+      "file": "solidinvoice.sh",
+      "app": "SolidInvoice",
+      "tags": [
+        "invoicing",
+        "finance",
+        "billing"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/solidinvoice/solidinvoice",
+      "author": "Pierre du Plessis",
+      "has_update_script": true,
+      "install_script": "install/solidinvoice-install.sh"
+    },
+    {
       "file": "solidtime.sh",
       "app": "SolidTime",
       "tags": [
@@ -8432,6 +10916,26 @@
       "install_script": "install/sonobarr-install.sh"
     },
     {
+      "file": "soulbeet.sh",
+      "app": "Soulbeet",
+      "tags": [
+        "music",
+        "downloader",
+        "soulseek"
+      ],
+      "cpu": 4,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/terry90/soulbeet",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/soulbeet-install.sh"
+    },
+    {
       "file": "soulsync.sh",
       "app": "SoulSync",
       "tags": [
@@ -8452,6 +10956,26 @@
       "install_script": "install/soulsync-install.sh"
     },
     {
+      "file": "spacebot.sh",
+      "app": "Spacebot",
+      "tags": [
+        "ai",
+        "agent",
+        "chatops"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/spacedriveapp/spacebot",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/spacebot-install.sh"
+    },
+    {
       "file": "sparkyfitness.sh",
       "app": "SparkyFitness",
       "tags": [
@@ -8459,7 +10983,7 @@
         "fitness"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 4096,
       "disk": 7,
       "os": "debian",
       "version": "13",
@@ -8636,6 +11160,45 @@
       "install_script": "install/squid-install.sh"
     },
     {
+      "file": "stalwart.sh",
+      "app": "Stalwart",
+      "tags": [
+        "mail",
+        "smtp",
+        "imap"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/stalwartlabs/stalwart",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/stalwart-install.sh"
+    },
+    {
+      "file": "stash.sh",
+      "app": "Stash",
+      "tags": [
+        "media",
+        "organizer"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/stashapp/stash",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/stash-install.sh"
+    },
+    {
       "file": "step-ca.sh",
       "app": "step-ca",
       "tags": [
@@ -8751,6 +11314,45 @@
       "install_script": "install/streamlink-webui-install.sh"
     },
     {
+      "file": "streamystats.sh",
+      "app": "Streamystats",
+      "tags": [
+        "analytics",
+        "jellyfin"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/fredrikburmester/streamystats",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/streamystats-install.sh"
+    },
+    {
+      "file": "stump.sh",
+      "app": "Stump",
+      "tags": [
+        "comics",
+        "manga",
+        "ebook"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/stumpapp/stump",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/stump-install.sh"
+    },
+    {
       "file": "stylus.sh",
       "app": "Stylus",
       "tags": [
@@ -8767,6 +11369,64 @@
       "author": "luismco",
       "has_update_script": true,
       "install_script": "install/stylus-install.sh"
+    },
+    {
+      "file": "subwave.sh",
+      "app": "Subwave",
+      "tags": [
+        "radio",
+        "music",
+        "ai"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/perminder-klair/subwave",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/subwave-install.sh"
+    },
+    {
+      "file": "suggestarr.sh",
+      "app": "SuggestArr",
+      "tags": [
+        "arr",
+        "media"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/giuseppe99barchetta/SuggestArr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/suggestarr-install.sh"
+    },
+    {
+      "file": "super-productivity.sh",
+      "app": "Super-Productivity",
+      "tags": [
+        "productivity",
+        "todo"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://super-productivity.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/super-productivity-install.sh"
     },
     {
       "file": "sure.sh",
@@ -8787,22 +11447,24 @@
       "install_script": "install/sure-install.sh"
     },
     {
-      "file": "swizzin.sh",
-      "app": "Swizzin",
+      "file": "surfsense.sh",
+      "app": "SurfSense",
       "tags": [
-        "seedbox"
+        "ai",
+        "documents",
+        "rag"
       ],
-      "cpu": 2,
+      "cpu": 4,
       "ram": 4096,
-      "disk": 20,
+      "disk": 16,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://swizzin.ltd/",
-      "author": "EEJoshua",
+      "source_url": "https://github.com/MODSetter/SurfSense",
+      "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": "install/swizzin-install.sh"
+      "install_script": "install/surfsense-install.sh"
     },
     {
       "file": "sync-in.sh",
@@ -8843,6 +11505,25 @@
       "install_script": "install/syncthing-install.sh"
     },
     {
+      "file": "t3code.sh",
+      "app": "T3Code",
+      "tags": [
+        "ai",
+        "dev-tools"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/pingdotgg/t3code",
+      "author": "lukdz",
+      "has_update_script": true,
+      "install_script": "install/t3code-install.sh"
+    },
+    {
       "file": "tandoor.sh",
       "app": "Tandoor",
       "tags": [
@@ -8859,6 +11540,26 @@
       "author": "MickLesk (Canbiz)",
       "has_update_script": true,
       "install_script": "install/tandoor-install.sh"
+    },
+    {
+      "file": "taskview.sh",
+      "app": "TaskView",
+      "tags": [
+        "project-management",
+        "tasks",
+        "kanban"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Gimanh/taskview-community",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/taskview-install.sh"
     },
     {
       "file": "tasmoadmin.sh",
@@ -8923,7 +11624,7 @@
       ],
       "cpu": 2,
       "ram": 2048,
-      "disk": 4,
+      "disk": 15,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -9046,6 +11747,25 @@
       "install_script": "install/teleport-install.sh"
     },
     {
+      "file": "temporal.sh",
+      "app": "Temporal",
+      "tags": [
+        "workflow",
+        "automation"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/temporalio/temporal",
+      "author": "Renan Bastos (renanbastos93)",
+      "has_update_script": true,
+      "install_script": "install/temporal-install.sh"
+    },
+    {
       "file": "termix.sh",
       "app": "Termix",
       "tags": [
@@ -9064,6 +11784,25 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/termix-install.sh"
+    },
+    {
+      "file": "teslamate.sh",
+      "app": "TeslaMate",
+      "tags": [
+        "car",
+        "monitoring"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/teslamate-org/teslamate",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/teslamate-install.sh"
     },
     {
       "file": "the-lounge.sh",
@@ -9177,6 +11916,26 @@
       "install_script": "install/tolgee-install.sh"
     },
     {
+      "file": "tor-snowflake.sh",
+      "app": "tor-snowflake",
+      "tags": [
+        "privacy",
+        "proxy",
+        "tor"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://snowflake.torproject.org/",
+      "author": "KernelSailor",
+      "has_update_script": true,
+      "install_script": "install/tor-snowflake-install.sh"
+    },
+    {
       "file": "traccar.sh",
       "app": "Traccar",
       "tags": [
@@ -9251,6 +12010,26 @@
       "install_script": "install/traefik-install.sh"
     },
     {
+      "file": "trailbase.sh",
+      "app": "TrailBase",
+      "tags": [
+        "backend",
+        "database",
+        "api"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/trailbaseio/trailbase",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/trailbase-install.sh"
+    },
+    {
       "file": "transmission.sh",
       "app": "Transmission",
       "tags": [
@@ -9296,7 +12075,7 @@
         "collaboration"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 6144,
       "disk": 8,
       "os": "debian",
       "version": "13",
@@ -9401,6 +12180,27 @@
       "install_script": "install/tunarr-install.sh"
     },
     {
+      "file": "tvheadend.sh",
+      "app": "Tvheadend",
+      "tags": [
+        "media",
+        "pvr",
+        "tv",
+        "dvr"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://tvheadend.org/",
+      "author": "Nicolas Pastorello (opastorello)",
+      "has_update_script": true,
+      "install_script": "install/tvheadend-install.sh"
+    },
+    {
       "file": "twenty.sh",
       "app": "Twenty",
       "tags": [
@@ -9439,6 +12239,25 @@
       "author": "twingate-andrewb",
       "has_update_script": true,
       "install_script": "install/twingate-connector-install.sh"
+    },
+    {
+      "file": "typecho.sh",
+      "app": "Typecho",
+      "tags": [
+        "blog",
+        "cms"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/typecho/typecho",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/typecho-install.sh"
     },
     {
       "file": "ubuntu.sh",
@@ -9483,7 +12302,7 @@
         "analytics"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 4096,
       "disk": 12,
       "os": "debian",
       "version": "13",
@@ -9493,6 +12312,24 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/umami-install.sh"
+    },
+    {
+      "file": "umbraco.sh",
+      "app": "Umbraco",
+      "tags": [
+        "website"
+      ],
+      "cpu": 2,
+      "ram": 512,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/umbraco/Umbraco-CMS",
+      "author": "Joost van den Berg (montagneId)",
+      "has_update_script": true,
+      "install_script": "install/umbraco-install.sh"
     },
     {
       "file": "umlautadaptarr.sh",
@@ -9568,6 +12405,46 @@
       "install_script": "install/unmanic-install.sh"
     },
     {
+      "file": "unpackerr.sh",
+      "app": "Unpackerr",
+      "tags": [
+        "downloads",
+        "arr",
+        "automation",
+        "extraction"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://unpackerr.zip/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/unpackerr-install.sh"
+    },
+    {
+      "file": "unsloth.sh",
+      "app": "Unsloth",
+      "tags": [
+        "ai",
+        "llm"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 40,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/unslothai/unsloth",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/unsloth-install.sh"
+    },
+    {
       "file": "upgopher.sh",
       "app": "Upgopher",
       "tags": [
@@ -9641,6 +12518,45 @@
       "install_script": "install/urbackupserver-install.sh"
     },
     {
+      "file": "usesend.sh",
+      "app": "useSend",
+      "tags": [
+        "email",
+        "smtp",
+        "newsletter"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/usesend/useSend",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/usesend-install.sh"
+    },
+    {
+      "file": "valhalla.sh",
+      "app": "Valhalla",
+      "tags": [
+        "mapping",
+        "routing"
+      ],
+      "cpu": 6,
+      "ram": 6144,
+      "disk": 24,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/valhalla/valhalla",
+      "author": "CrazyWolf13",
+      "has_update_script": true,
+      "install_script": "install/valhalla-install.sh"
+    },
+    {
       "file": "valkey.sh",
       "app": "Valkey",
       "tags": [
@@ -9657,6 +12573,25 @@
       "author": "pshankinclarke (lazarillo)",
       "has_update_script": true,
       "install_script": "install/valkey-install.sh"
+    },
+    {
+      "file": "vane.sh",
+      "app": "Vane",
+      "tags": [
+        "ai",
+        "search"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ItzCrazyKns/Vane",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/vane-install.sh"
     },
     {
       "file": "vaultwarden.sh",
@@ -9697,6 +12632,25 @@
       "install_script": "install/versitygw-install.sh"
     },
     {
+      "file": "victorialogs.sh",
+      "app": "VictoriaLogs",
+      "tags": [
+        "logging",
+        "monitoring"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://victoriametrics.com/products/victorialogs/",
+      "author": "Nicolas Pastorello (opastorello)",
+      "has_update_script": true,
+      "install_script": "install/victorialogs-install.sh"
+    },
+    {
       "file": "victoriametrics.sh",
       "app": "VictoriaMetrics",
       "tags": [
@@ -9731,6 +12685,26 @@
       "author": "MickLesk (Canbiz) | Co-Author: CrazyWolf13",
       "has_update_script": true,
       "install_script": "install/vikunja-install.sh"
+    },
+    {
+      "file": "vllm.sh",
+      "app": "vLLM",
+      "tags": [
+        "ai",
+        "llm",
+        "inference"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/vllm-project/vllm",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/vllm-install.sh"
     },
     {
       "file": "wallabag.sh",
@@ -9844,6 +12818,27 @@
       "install_script": "install/watcharr-install.sh"
     },
     {
+      "file": "watchstate.sh",
+      "app": "WatchState",
+      "tags": [
+        "media",
+        "plex",
+        "jellyfin",
+        "emby"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/arabcoders/watchstate",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/watchstate-install.sh"
+    },
+    {
       "file": "watchyourlan.sh",
       "app": "WatchYourLAN",
       "tags": [
@@ -9888,7 +12883,7 @@
       ],
       "cpu": 4,
       "ram": 4096,
-      "disk": 25,
+      "disk": 35,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -9918,6 +12913,26 @@
       "install_script": "install/wealthfolio-install.sh"
     },
     {
+      "file": "weaviate.sh",
+      "app": "Weaviate",
+      "tags": [
+        "database",
+        "vector",
+        "ai"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/weaviate/weaviate",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/weaviate-install.sh"
+    },
+    {
       "file": "web-check.sh",
       "app": "web-check",
       "tags": [
@@ -9937,6 +12952,25 @@
       "install_script": "install/web-check-install.sh"
     },
     {
+      "file": "weblate.sh",
+      "app": "Weblate",
+      "tags": [
+        "translation",
+        "localization"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/WeblateOrg/weblate",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/weblate-install.sh"
+    },
+    {
       "file": "webtrees.sh",
       "app": "Webtrees",
       "tags": [
@@ -9954,6 +12988,24 @@
       "author": "sudofly",
       "has_update_script": true,
       "install_script": "install/webtrees-install.sh"
+    },
+    {
+      "file": "whisparr-eros.sh",
+      "app": "Whisparr-Eros",
+      "tags": [
+        "arr"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Whisparr/Whisparr-Eros",
+      "author": "angusmaul",
+      "has_update_script": true,
+      "install_script": "install/whisparr-eros-install.sh"
     },
     {
       "file": "whisparr.sh",
@@ -10012,6 +13064,26 @@
       "install_script": "install/wikijs-install.sh"
     },
     {
+      "file": "windmill.sh",
+      "app": "Windmill",
+      "tags": [
+        "automation",
+        "workflow",
+        "scripts"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/windmill-labs/windmill",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/windmill-install.sh"
+    },
+    {
       "file": "wireguard.sh",
       "app": "Wireguard",
       "tags": [
@@ -10019,7 +13091,7 @@
         "vpn"
       ],
       "cpu": 1,
-      "ram": 512,
+      "ram": 1024,
       "disk": 4,
       "os": "debian",
       "version": "13",
@@ -10066,6 +13138,26 @@
       "author": "vhsdream",
       "has_update_script": true,
       "install_script": "install/wizarr-install.sh"
+    },
+    {
+      "file": "woodpecker-ci.sh",
+      "app": "Woodpecker-CI",
+      "tags": [
+        "ci",
+        "devops",
+        "git"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/woodpecker-ci/woodpecker",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/woodpecker-ci-install.sh"
     },
     {
       "file": "wordpress.sh",
@@ -10146,6 +13238,44 @@
       "install_script": "install/yamtrack-install.sh"
     },
     {
+      "file": "yopass.sh",
+      "app": "Yopass",
+      "tags": [
+        "security",
+        "secrets"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/jhaals/yopass",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/yopass-install.sh"
+    },
+    {
+      "file": "your-spotify.sh",
+      "app": "Your-Spotify",
+      "tags": [
+        "music",
+        "analytics"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Yooooomi/your_spotify",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/your-spotify-install.sh"
+    },
+    {
       "file": "yourls.sh",
       "app": "YOURLS",
       "tags": [
@@ -10165,6 +13295,26 @@
       "install_script": "install/yourls-install.sh"
     },
     {
+      "file": "youtarr.sh",
+      "app": "Youtarr",
+      "tags": [
+        "media",
+        "youtube",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/DialmasterOrg/Youtarr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/youtarr-install.sh"
+    },
+    {
       "file": "yt-dlp-webui.sh",
       "app": "yt-dlp-webui",
       "tags": [
@@ -10182,6 +13332,26 @@
       "author": "CrazyWolf13",
       "has_update_script": true,
       "install_script": "install/yt-dlp-webui-install.sh"
+    },
+    {
+      "file": "ytptube.sh",
+      "app": "YTPTube",
+      "tags": [
+        "media",
+        "youtube",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/arabcoders/ytptube",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/ytptube-install.sh"
     },
     {
       "file": "yubal.sh",
@@ -10269,7 +13439,7 @@
       "ram": 4096,
       "disk": 8,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://zammad.com",
@@ -10343,7 +13513,7 @@
         "sharing"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 3072,
       "disk": 5,
       "os": "debian",
       "version": "13",
@@ -10368,7 +13538,7 @@
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://zitadel.com/",
-      "author": "dave-yap (dave-yap)",
+      "author": "dave-yap (dave-yap) | Co-Author: remz1337, MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/zitadel-install.sh"
     },
