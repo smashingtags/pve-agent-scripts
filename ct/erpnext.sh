@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/build.func)
+_cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
+source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}/core/build.func")
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
@@ -34,9 +35,19 @@ function update_script() {
   SITE="$(ls /opt/frappe-bench/sites/*/site_config.json 2>/dev/null | head -1 | cut -d/ -f5)"
   [[ -z "$SITE" ]] && SITE="site1.local"
 
+  NODE_VERSION="24" NODE_MODULE="yarn" setup_nodejs
+
   msg_info "Stopping ERPNext service"
   $STD supervisorctl stop all
   msg_ok "Stopped ERPNext service"
+
+  if dpkg -s wkhtmltox &>/dev/null; then
+    $STD apt remove --purge -y wkhtmltox
+  fi
+
+  if check_for_gh_release "pdfkiln" "pdfkiln/pdfkiln"; then
+    fetch_and_deploy_gh_release "pdfkiln" "pdfkiln/pdfkiln" "binary" "latest" "" "pdfkiln_*_$(arch_resolve).deb"
+  fi
 
   if [[ "${FRAPPE_MAJOR:-0}" -lt 16 ]] && { [[ "${PHS_SILENT:-0}" == "1" ]] || whiptail --backtitle "Proxmox VE Helper Scripts" --title "ERPNext v16 Major Upgrade" \
     --yesno "A major upgrade from Frappe/ERPNext v15 to v16 is available.\n\nUpgrade to v16 now?" 16 78; }; then
@@ -46,7 +57,7 @@ function update_script() {
     msg_ok "Backup created"
 
     msg_info "Installing Dependencies"
-    $STD apt-get install -y pkg-config
+    $STD apt install -y pkg-config
     $STD sudo -u frappe bash -c 'export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"; cd /opt/frappe-bench && uv python install 3.14'
     msg_ok "Installed Dependencies"
 
