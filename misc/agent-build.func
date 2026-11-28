@@ -508,7 +508,7 @@ DRYEOF
 
   # --- Actual container creation (all Proxmox API calls preserved) ---
 
-  NET_STRING="-net0 name=eth0,bridge=${BRG:-vmbr0}"
+  NET_STRING="name=eth0,bridge=${BRG:-vmbr0}"
 
   [[ -n "${MAC:-}" ]] && case "$MAC" in ,hwaddr=*) NET_STRING+="$MAC" ;; *) NET_STRING+=",hwaddr=$MAC" ;; esac
   NET_STRING+=",ip=${NET:-dhcp}"
@@ -594,7 +594,7 @@ DRYEOF
       -memory "$RAM_SIZE"
       -rootfs "${CONTAINER_STORAGE}:${DISK_SIZE}"
       -ostype "$var_os"
-      "$NET_STRING"
+      -net0 "$NET_STRING"
     )
 
     [[ -n "$FEATURES" ]] && PCT_OPTIONS+=(-features "$FEATURES")
@@ -617,8 +617,12 @@ DRYEOF
     local install_file="${_AGENT_SCRIPT_DIR}/../install/${var_install}.sh"
     if [[ -f "$install_file" ]]; then
       msg_info "Running install script: ${var_install}.sh"
-      pct push "$CT_ID" "$install_file" "/tmp/${var_install}.sh"
-      pct exec "$CT_ID" -- bash -c "chmod +x /tmp/${var_install}.sh && /tmp/${var_install}.sh" >>"$BUILD_LOG" 2>&1
+      # lxc-attach hands the exported environment (FUNCTIONS_FILE_PATH, CTID,
+      # COMMUNITY_SCRIPTS_CORE_URL ...) to the script; pct exec does not.
+      if ! lxc-attach -n "$CT_ID" -- bash -c "$(cat "$install_file")" >>"$BUILD_LOG" 2>&1; then
+        msg_error "Install script failed. See $BUILD_LOG"
+        exit 1
+      fi
       msg_ok "Install script completed"
     fi
   fi
