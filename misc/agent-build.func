@@ -577,7 +577,10 @@ DRYEOF
     PCT_OSTYPE="$var_os"
     PCT_OSVERSION="$var_version"
 
-    TEMPLATE=$(pveam available -section system 2>/dev/null | awk -v os="$var_os" -v ver="$var_version" '$0 ~ os"-"ver {print $2}' | sort -Vr | head -1)
+    # pveam also lists arm64 images; take the host's own architecture
+    local _host_arch
+    _host_arch="$(dpkg --print-architecture 2>/dev/null || echo amd64)"
+    TEMPLATE=$(pveam available -section system 2>/dev/null | awk -v os="$var_os" -v ver="$var_version" -v arch="$_host_arch" '$0 ~ os"-"ver && $2 ~ "_"arch"\\." {print $2}' | sort -Vr | head -1)
     if [[ -z "$TEMPLATE" ]]; then
       msg_error "No template found for ${var_os}-${var_version}"
       exit 1
@@ -612,6 +615,15 @@ DRYEOF
     pct start "$CT_ID" >>"$BUILD_LOG" 2>&1
     sleep 3
     msg_ok "Container started"
+
+    # The install script bootstraps the engine with curl; Proxmox templates do not all ship it.
+    msg_info "Installing base packages..."
+    if [[ "$var_os" == "alpine" ]]; then
+      pct exec "$CT_ID" -- ash -c 'apk update && apk add bash curl openssh nano mc ncurses jq' >>"$BUILD_LOG" 2>&1 || { msg_error "Base packages failed. See $BUILD_LOG"; exit 1; }
+    else
+      pct exec "$CT_ID" -- bash -c 'for i in 1 2 3 4 5 6; do getent hosts deb.debian.org >/dev/null 2>&1 && break; sleep 2; done; export DEBIAN_FRONTEND=noninteractive; apt-get update && apt-get install -y sudo curl wget gnupg2 jq ca-certificates xz-utils' >>"$BUILD_LOG" 2>&1 || { msg_error "Base packages failed. See $BUILD_LOG"; exit 1; }
+    fi
+    msg_ok "Base packages installed"
 
     # Run install script
     local install_file="${_AGENT_SCRIPT_DIR}/../install/${var_install}.sh"
