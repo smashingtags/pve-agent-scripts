@@ -5,7 +5,7 @@
 # https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
 
 function header_info() {
-  clear
+  clear 2>/dev/null || printf '\033[H\033[2J\033[3J'
   cat <<"EOF"
    ________                    __   _  ________
   / ____/ /__  ____ _____     / /  | |/ / ____/
@@ -24,7 +24,7 @@ GN="\033[1;92m"
 CL="\033[m"
 
 # Telemetry
-source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/api.func) 2>/dev/null || true
+source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}/api/api.func") 2>/dev/null || true
 declare -f init_tool_telemetry &>/dev/null && init_tool_telemetry "clean-lxcs" "pve"
 
 header_info
@@ -49,40 +49,57 @@ if ! excluded_containers=$(whiptail --backtitle "Proxmox VE Helper Scripts" --ti
   exit 0
 fi
 
+# The failing containers' output, for the user and for the telemetry trace.
+RUN_LOG="/tmp/clean-lxcs-$(date +%Y%m%d_%H%M%S).log"
+SILENT_LOGFILE="$RUN_LOG"
+CLEAN_OUTPUT=$(mktemp)
+
 function run_lxc_clean() {
   local container=$1
   header_info
   name=$(pct exec "$container" -- hostname)
 
-  pct exec "$container" -- bash -c '
+  pct exec "$container" -- sh -c '
     BL="\033[36m"; GN="\033[1;92m"; CL="\033[m"
     name=$(hostname)
     if [ -e /etc/alpine-release ]; then
-      echo -e "${BL}[Info]${GN} Cleaning $name (Alpine)${CL}\n"
+      printf "%b\n\n" "${BL}[Info]${GN} Cleaning $name (Alpine)${CL}"
       apk cache clean
       find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
       apk update
     elif [ -e /etc/redhat-release ]; then
-      echo -e "${BL}[Info]${GN} Cleaning $name (CentOS)${CL}\n"
+      printf "%b\n\n" "${BL}[Info]${GN} Cleaning $name (CentOS)${CL}"
       yum clean all
       find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
       yum update
       yum upgrade -y
     else
-      echo -e "${BL}[Info]${GN} Cleaning $name (Debian/Ubuntu)${CL}\n"
+      printf "%b\n\n" "${BL}[Info]${GN} Cleaning $name (Debian/Ubuntu)${CL}"
       find /var/cache -type f -delete 2>/dev/null
       find /var/log -type f -delete 2>/dev/null
       find /tmp -mindepth 1 -delete 2>/dev/null
       apt -y --purge autoremove
       apt -y autoclean
-      rm -rf /var/lib/apt/lists/*
       apt update
     fi
-  '
+  ' 2>&1 | tee "$CLEAN_OUTPUT"
 }
 
+# record_failure <ctid> <what> [output file] - adds the output's last error line
+function record_failure() {
+  local name reason=""
+  name=$(pct config "$1" 2>/dev/null | awk '/^hostname:/ {print $2}' || true)
+  if [[ -s "${3:-}" ]]; then
+    reason=$(sed 's/\x1b\[[0-9;]*[a-zA-Z]//g; s/\r//g' "$3" | grep -E '^(E:|ERROR|Error|error)' | tail -n1 || true)
+    [[ -n "$reason" ]] || reason=$(sed 's/\x1b\[[0-9;]*[a-zA-Z]//g; s/\r//g' "$3" | grep -v '^[[:space:]]*$' | tail -n1 || true)
+    { echo "CT $1${name:+ ($name)}: $2"; tail -n 20 "$3"; echo; } >>"$RUN_LOG"
+  fi
+  failed_containers+=("$1${name:+ ($name)}: $2${reason:+ - $reason}")
+}
+
+failed_containers=()
 for container in $(pct list | awk '{if(NR>1) print $1}'); do
   excluded=0
   for ex in $excluded_containers; do
@@ -107,22 +124,48 @@ for container in $(pct list | awk '{if(NR>1) print $1}'); do
     continue
   fi
 
-  status=$(pct status "$container")
+  if ! status=$(pct status "$container" 2>&1); then
+    record_failure "$container" "pct status failed: $status"
+    continue
+  fi
   template=$(pct config "$container" | grep -q "template:" && echo "true" || echo "false")
 
   if [ "$template" == "false" ] && [ "$status" == "status: stopped" ]; then
     echo -e "${BL}[Info]${GN} Starting${BL} $container ${CL} \n"
-    pct start "$container"
+    if ! pct start "$container" >"$CLEAN_OUTPUT" 2>&1; then
+      cat "$CLEAN_OUTPUT"
+      record_failure "$container" "did not start" "$CLEAN_OUTPUT"
+      continue
+    fi
     echo -e "${BL}[Info]${GN} Waiting For${BL} $container${CL}${GN} To Start ${CL} \n"
     sleep 5
-    run_lxc_clean "$container"
+    rc=0
+    run_lxc_clean "$container" || rc=$?
+    [ "$rc" -eq 0 ] || record_failure "$container" "cleaning exited with $rc" "$CLEAN_OUTPUT"
     echo -e "${BL}[Info]${GN} Shutting down${BL} $container ${CL} \n"
     pct shutdown "$container" &
   elif [ "$status" == "status: running" ]; then
-    run_lxc_clean "$container"
+    rc=0
+    run_lxc_clean "$container" || rc=$?
+    [ "$rc" -eq 0 ] || record_failure "$container" "cleaning exited with $rc" "$CLEAN_OUTPUT"
   fi
 done
 
 wait
+rm -f "$CLEAN_OUTPUT"
 header_info
+if [ "${#failed_containers[@]}" -gt 0 ]; then
+  echo -e "${RD}Cleaning failed in these containers:${CL}"
+  printf '%s\n' "${failed_containers[@]}"
+  echo ""
+  [ -s "$RUN_LOG" ] && echo -e "Their output: $RUN_LOG\n"
+  printf -v CS_ERROR_MSG '%s; ' "${failed_containers[@]}"
+  CS_ERROR_MSG="Cleaning failed in ${#failed_containers[@]} container(s): ${CS_ERROR_MSG%; }"
+  # One code shared by every failed container is the real one (100 is apt), not "1".
+  codes=$(printf '%s\n' "${failed_containers[@]}" | sed -n 's/^[^:]*: cleaning exited with \([0-9]*\).*/\1/p')
+  if [[ -n "$codes" && $(wc -l <<<"$codes") -eq ${#failed_containers[@]} && $(sort -u <<<"$codes" | wc -l) -eq 1 ]]; then
+    exit "$(head -n1 <<<"$codes")"
+  fi
+  exit 1
+fi
 echo -e "${GN} Finished, Selected Containers Cleaned. ${CL} \n"

@@ -8,7 +8,7 @@ on:
 
 jobs:
   autolabeler:
-    if: github.repository == 'smashingtags/pve-agent-scripts'
+    if: github.repository == 'community-scripts/ProxmoxVE'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -16,13 +16,13 @@ jobs:
       CONFIG_PATH: .github/autolabeler-config.json
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install dependencies
         run: npm install minimatch
 
       - name: Label PR based on file changes, title, and PR template
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs').promises;

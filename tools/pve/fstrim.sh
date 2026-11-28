@@ -3,7 +3,7 @@
 set -eEuo pipefail
 
 function header_info() {
-  clear
+  clear 2>/dev/null || printf '\033[H\033[2J\033[3J'
   cat <<"EOF"
     _______ __                     __                    ______     _
    / ____(_) /__  _______  _______/ /____  ____ ___     /_  __/____(_)___ ___
@@ -20,7 +20,7 @@ GN="\033[1;92m"
 CL="\033[m"
 
 # Telemetry
-source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/api.func) 2>/dev/null || true
+source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}/api/api.func") 2>/dev/null || true
 declare -f init_tool_telemetry &>/dev/null && init_tool_telemetry "fstrim" "pve"
 
 LOGFILE="/var/log/fstrim.log"
@@ -108,7 +108,11 @@ function trim_container() {
   echo -e "${BL}[Info]${GN} Trimming ${BL}$container${CL} \n"
 
   local before_trim after_trim
-  local lv_name="vm-${container}-disk-0"
+  # A restored or moved container's root is not always disk-0; the volume comes
+  # from its config file, which needs no pct call.
+  local lv_name
+  lv_name="$(awk -F'[:,]' '/^rootfs:/ {print $3; exit}' "/etc/pve/lxc/${container}.conf" 2>/dev/null)"
+  [[ -n "$lv_name" ]] || lv_name="vm-${container}-disk-0"
   if lvs --noheadings -o lv_name 2>/dev/null | grep -qw "$lv_name"; then
     before_trim=$(lvs --noheadings -o lv_name,data_percent 2>/dev/null | awk -v ctid="$lv_name" '$1 == ctid {gsub(/%/, "", $2); print $2}')
     [[ -n "$before_trim" ]] && echo -e "${RD}Data before trim $before_trim%${CL}" || echo -e "${RD}Data before trim: not available${CL}"
@@ -118,7 +122,8 @@ function trim_container() {
   fi
 
   local fstrim_output
-  fstrim_output=$(pct fstrim "$container" 2>&1)
+  # pct fstrim fails on a locked CT (e.g. a running backup); report it and go on.
+  fstrim_output=$(pct fstrim "$container" 2>&1) || true
   if echo "$fstrim_output" | grep -qi "not supported"; then
     echo -e "${RD}fstrim isnt supported on this storage!${CL}"
   elif echo "$fstrim_output" | grep -Eq '([0-9]+(\.[0-9]+)?\s*[KMGT]?B)'; then
@@ -140,6 +145,7 @@ function trim_container() {
   sleep 0.5
 }
 
+NOT_STARTED=()
 for LINE in "${CTLINES[@]}"; do
   CTID=$(awk '{print $1}' <<<"$LINE")
   STATUS=$(awk '{print $2}' <<<"$LINE")
@@ -160,7 +166,13 @@ for LINE in "${CTLINES[@]}"; do
     if [[ -n "${WAS_STOPPED[$CTID]:-}" ]]; then
       header_info
       echo -e "${BL}[Info]${GN} Starting $CTID ($NAME) for trim...${CL}"
-      pct start "$CTID"
+      if ! start_output=$(pct start "$CTID" 2>&1); then
+        echo -e "${RD}$CTID ($NAME) did not start, skipping it: ${start_output}${CL}"
+        echo "$(date '+%Y-%m-%d %H:%M:%S') | CTID=$CTID | Name=$NAME | skipped, did not start: ${start_output//$'\n'/ }" >>"$LOGFILE"
+        NOT_STARTED+=("$CTID ($NAME)")
+        sleep 1
+        continue
+      fi
       sleep 2
     else
       header_info
@@ -188,6 +200,9 @@ for LINE in "${CTLINES[@]}"; do
 done
 
 header_info
+if [ ${#NOT_STARTED[@]} -gt 0 ]; then
+  echo -e "${RD}Not trimmed, did not start: ${NOT_STARTED[*]}${CL}\n"
+fi
 echo -e "${GN}Finished, LXC Containers Trimmed.${CL} \n"
 echo -e "${BL}If you want to see the complete log: cat $LOGFILE${CL}"
 exit 0
