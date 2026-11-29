@@ -19,6 +19,8 @@ License: MIT
 import argparse
 import json
 import os
+import re
+import tempfile
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +29,28 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 CATALOG_FILE = SCRIPT_DIR / "catalog.json"
 CT_DIR = SCRIPT_DIR / "ct"
 AGENT_BUILD_FUNC = SCRIPT_DIR / "misc" / "agent-build.func"
+
+
+# Upstream ct scripts open with a loader for their own (interactive) engine: the
+# community-scripts/core form sets _cs_boot and sources it, older ones source a
+# curl'd build.func. Both would override agent-build.func, so they are dropped.
+_CORE_BOOT_VAR_RE = re.compile(r'^[ \t]*_cs_boot=[^\n]*\n', re.MULTILINE)
+_UPSTREAM_SOURCE_RE = re.compile(
+    r'^[ \t]*(?:source "\$_cs_boot"[^\n]*\|\|[ \t]*)?source <\(curl[^\n]*$', re.MULTILINE)
+
+
+def strip_upstream_source(content: str) -> str:
+    content = _CORE_BOOT_VAR_RE.sub("", content)
+    return _UPSTREAM_SOURCE_RE.sub("# upstream engine loader removed: pve-agent sources misc/agent-build.func", content)
+
+
+def write_ct_body(ct_script) -> str:
+    """Write the ct script without its upstream loader to a temp file; returns the path."""
+    body = strip_upstream_source(Path(ct_script).read_text())
+    fd, path = tempfile.mkstemp(prefix="pve-agent-ct-", suffix=".sh")
+    with os.fdopen(fd, "w") as f:
+        f.write(body)
+    return path
 
 
 def load_catalog() -> dict:
@@ -186,22 +210,25 @@ def cmd_create(args, catalog):
     # Patch the script to use agent-build.func instead of upstream build.func
     # We use a bash wrapper that sources agent-build.func then runs the script body
     agent_func = str(AGENT_BUILD_FUNC)
+    ct_body = write_ct_body(ct_script)
 
     wrapper = (
         '#!/usr/bin/env bash\n'
         f'source "{agent_func}"\n'
-        '# Now source the CT script, but skip its first line (the upstream source)\n'
-        f'eval "$(tail -n +2 "{ct_script}")"\n'
+        f'source "{ct_body}"\n'
     )
 
     print(f"{'DRY RUN: ' if args.dry_run else ''}Creating {app['app']} container...", file=sys.stderr)
 
-    result = subprocess.run(
-        ["bash", "-c", wrapper],
-        env=env,
-        capture_output=not args.verbose,
-        text=True,
-    )
+    try:
+        result = subprocess.run(
+            ["bash", "-c", wrapper],
+            env=env,
+            capture_output=not args.verbose,
+            text=True,
+        )
+    finally:
+        os.unlink(ct_body)
 
     if result.returncode != 0:
         if not args.verbose and result.stderr:
@@ -235,22 +262,27 @@ def cmd_update(args, catalog):
     if args.json:
         env["PVE_JSON"] = "1"
 
+    ct_body = write_ct_body(ct_script)
+
     # For updates, we run inside the container
     # Push the script and execute it
     wrapper = (
         '#!/usr/bin/env bash\n'
         f'source "{agent_func}"\n'
-        f'eval "$(tail -n +2 "{ct_script}")"\n'
+        f'source "{ct_body}"\n'
     )
 
     print(f"Updating {app['app']} on CT {args.ctid}...", file=sys.stderr)
 
-    result = subprocess.run(
-        ["pct", "exec", str(args.ctid), "--", "bash", "-c", wrapper],
-        env=env,
-        capture_output=not args.verbose,
-        text=True,
-    )
+    try:
+        result = subprocess.run(
+            ["pct", "exec", str(args.ctid), "--", "bash", "-c", wrapper],
+            env=env,
+            capture_output=not args.verbose,
+            text=True,
+        )
+    finally:
+        os.unlink(ct_body)
 
     if result.returncode != 0:
         if not args.verbose and result.stderr:
