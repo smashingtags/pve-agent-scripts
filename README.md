@@ -38,6 +38,7 @@ Everything else is upstream's, unchanged. Upstream changes are merged daily.
 
 ## More
 
+- [Architecture](docs/architecture.md): every part, from upstream to a running container.
 - [Settings and exit codes](docs/settings.md)
 - [How pve-agent runs an app](docs/how-it-works.md)
 - [Keeping up with upstream](docs/updating.md)
@@ -46,4 +47,4 @@ Everything else is upstream's, unchanged. Upstream changes are merged daily.
 
 [tteck](https://github.com/tteck) (RIP) created the Proxmox VE Helper Scripts; the
 [community-scripts](https://github.com/community-scripts/ProxmoxVE) maintainers keep them. Agent Edition by
-Imogen Labs. MIT, same as upstream.
+Imogen Labs. MIT, same as upstream: [LICENSE](LICENSE).
